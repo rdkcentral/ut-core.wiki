@@ -1,5 +1,3 @@
-# Welcome to the ut-core!
-
 **ut-core** is a modular unit testing framework designed to streamline and simplify the process of developing and executing tests within the RDK Central ecosystem. It provides a collection of tools, utilities, and conventions to help you build robust and reliable tests for your software components.
 
 ## Key Features
