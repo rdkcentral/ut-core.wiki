@@ -29,6 +29,55 @@ Here are some of the key modules within ut-core that you can explore in more det
 
 *(More subpages can be added here as you document additional ut-core modules)*
 
+## Running Tests
+
+To execute your tests using the `ut-core` framework, the main argument features will be linked into your test. This executable provides various command-line switches to customize how your tests are run:
+
+### Example of the unit test
+
+The unit tests are also a combined binary with ut-core, therefore it also has the switches.
+
+```c
+./tests/bin/ut-test -h
+Help
+-a - Automated Mode
+-b - Basic Mode
+-f - <filename> - set the output filename for automated mode
+-t - List all tests run to a file
+-l - Set the log Path
+-p - <profile_filename> - specify the profile to load YAML or JSON, also used by kvp_assert
+-h - Help
+```
+
+### Using the `-p profile_filename` switch
+
+- hdmiProfile.yml
+```yaml
+hdmicec:
+  config:
+    extendedEnumsSupported: false
+```
+
+- Passing a profile into the testing suite
+```c
+./hdmi_cec -p hdmiProfile.yml
+```
+
+then in the testing code you would perform
+
+```c
+bool extendedEnumsSupported = ut_kvp_getBoolField( ut_getPlatformProfile(), ""hdmicec/config/extendedEnumsSupported" ); 
+if ( extendedEnumsSupported == false )
+{
+   /* Complete suite is disabled due to supportExtendedEnums == false */
+    pSuite = UT_add_suite("test extended functions ", NULL, NULL );
+
+    UT_add_test(pSuite, "test extended bool", test_bool);
+    UT_add_test(pSuite, "test extended string", test_string);
+    UT_add_test(pSuite, "test extended uint32", test_uint32);
+}
+```
+
 ## Contributing
 
 We welcome contributions to ut-core! If you have ideas for new features, bug fixes, or improvements to the documentation, please open an issue or submit a pull request on our GitHub repository.
