@@ -54,7 +54,6 @@ logging:
 ```c
 #include "ut_kvp.h"
 
-{
 ut_kvp_instance_t *pKVPInstance;
 ut_kvp_status_t status;
 
