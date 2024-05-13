@@ -4,17 +4,17 @@ The `ut_kvp` module is a versatile component within the RDK Central project. It 
 * **Pass Parameters:** Efficiently pass data between different components or functions.
 * **Manage Structured Data:** Represent hierarchical or complex data structures in a readable format.
 
-**Key Concepts**
+## Key Concepts
 
 * **Key-Value Pairs (KVPs):** The fundamental building block of the framework. A KVP associates a key (a string identifier) with a corresponding value (which can be a string, number, boolean, or array).
 * **YAML/JSON Input:** `ut_kvp` natively supports loading KVP data from YAML or JSON files, making it easy to define and maintain your KVP structures in a human-readable format.
 * **C API:** The framework provides a C API (`ut_kvp.h`) for creating, manipulating, and accessing KVPs within your C/C++ applications.
 
-**YAML/JSON Input Format**
+## YAML/JSON Input Format
 
 You can represent your KVP data using either YAML or JSON format:
 
-**YAML Example**
+### YAML Example
 
 ```yaml
 database:
@@ -26,7 +26,7 @@ logging:
   level: debug
 ```
 
-**JSON Example**
+### JSON Example
 
 ```json
 {
@@ -42,14 +42,14 @@ logging:
 }
 ```
 
-**How to Use ut_kvp**
+## How to Use ut_kvp
 
 1. **Define Your KVP Structure:** Create a YAML or JSON file to represent your KVP data.
 2. **Parse the Input:**  Use the `ut_kvp` API functions to load and parse your YAML/JSON file. This will populate the internal KVP data structure.
 3. **Access KVP Values:** Use the API functions to retrieve the values associated with specific keys.
 4. **Modify KVP Values (Optional):** If needed, you can update the values of existing keys or add new KVPs.
 
-**Code Example (C)**
+### Code Example (C)
 
 ```c
 #include "ut_kvp.h"
@@ -76,11 +76,10 @@ int port = ut_kvp_get_int("database/port");
 ut_kvp_destroyInstance( pKVPInstance );
 ```
 
-**Benefits of ut_kvp**
+## Benefits of ut_kvp
 
 * **Flexibility:** Supports various data types and hierarchical structures.
 * **Ease of Use:** Simple and intuitive API for working with KVPs.
 * **Human-Readable Input:** YAML/JSON formats are easy to read and modify.
 * **Configuration Management:** Ideal for storing and managing application configurations.
 * **Data Exchange:** Can be used to pass structured data between components.
-
