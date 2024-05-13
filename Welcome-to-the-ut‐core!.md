@@ -23,7 +23,7 @@
 Here are some of the key modules within ut-core that you can explore in more detail:
 
 * **ut_kvp:**  A flexible key-value pair framework for representing and managing data.
-    * [[ut_kvp: A Flexible Key-Value Pair Framework](https://github.com/rdkcentral/ut-core/wiki/ut_kvp:-A-Flexible-Key%E2%80%90Value-Pair-Framework)](https://github.com/rdkcentral/ut-core/wiki/ut_kvp:-A-Flexible-Key%E2%80%90Value-Pair-Framework) 
+    * [[ut_kvp: A Flexible Key-Value Pair Framework](https://github.com/rdkcentral/ut-core/wiki/ut_kvp:-A-Flexible-Key%E2%80%90Value-Pair-Framework)]
 
 *(More subpages can be added here as you document additional ut-core modules)*
 
