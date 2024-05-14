@@ -1,4 +1,4 @@
-The `ut_kvp_assert.h` header is an extension of the `ut_kvp` framework, specifically designed for streamlined assertions within unit tests. It leverages the key-value pair (KVP) structure to simplify the validation of test results against expected outcomes.
+The `ut_kvp_profile.h` header is an extension of the `ut_kvp` framework, specifically designed for streamlined assertions within unit tests. It leverages the key-value pair (KVP) structure to simplify the validation of test results against expected outcomes.
 
 ## Key Features
 
@@ -8,18 +8,18 @@ The `ut_kvp_assert.h` header is an extension of the `ut_kvp` framework, specific
 
 ## Functions
 
-### `ut_kvp_assert_open(char *fileName)`
+### `ut_kvp_profile_open(char *fileName)`
 
 * **Purpose:** Opens a YAML/JSON configuration file containing expected test results.
 * **Parameters:**
     * `fileName`: The path to the configuration file.
 * **Returns:** A `ut_kvp_status_t` value indicating success or failure.
 
-### `ut_kvp_assert_close()`
+### `ut_kvp_profile_close()`
 
 * **Purpose:** Closes the currently open assertion configuration file.
 
-### `ut_kvp_assert_getInstance()`
+### `ut_kvp_profile_getInstance()`
 
 * **Purpose:** Returns the current `ut_kvp_instance_t` object containing the parsed KVP data.
 
@@ -28,6 +28,8 @@ The `ut_kvp_assert.h` header is an extension of the `ut_kvp` framework, specific
 The header defines several macros for common assertion types:
 
 * `UT_ASSERT_EQUAL_KVP_BOOL(checkValue, key)`
+* `UT_ASSERT_EQUAL_KVP_UINT8(checkValue, key)`
+* `UT_ASSERT_EQUAL_KVP_UINT16(checkValue, key)`
 * `UT_ASSERT_EQUAL_KVP_UINT32(checkValue, key)`
 * `UT_ASSERT_EQUAL_KVP_UINT64(checkValue, key)`
 * `UT_ASSERT_EQUAL_KVP_STRING(checkValue, key)` 
@@ -48,22 +50,22 @@ test_case_2:
 2. **Open the File:**
 
 ```c
-ut_kvp_assert_open("my_test_config.yaml");
+ut_kvp_profile_open("my_test_config.yaml");
 ```
 
 3. **Use Assertions:**
 
 ```c
 bool result = my_function();
-UT_ASSERT_EQUAL_KVP_BOOL(result, "test_case_1/expected_result");
+UT_ASSERT_EQUAL_KVP_PROFILE_BOOL(result, "test_case_1/expected_result");
 ```
 
 ## Integration with ut_log
 
-The `ut_kvp_assert` module seamlessly integrates with the `ut_log` module to provide informative logging upon assertion failures. For example, the following code:
+The `ut_kvp_profile` module seamlessly integrates with the `ut_log` module to provide informative logging upon assertion failures. For example, the following code:
 
 ```c
-UT_ASSERT_EQUAL_KVP_BOOL(false, "test_case_1/expected_result");
+UT_ASSERT_EQUAL_KVP_PROFILE_BOOL(false, "test_case_1/expected_result");
 ```
 
 would result in a log message similar to:
@@ -73,3 +75,38 @@ Assertion failed: test_case_1/expected_result (expected: true, actual: false)
 ```
 
 
+## Integrations with ut_main
+
+`ut_kvp_profile_open()/ut_kvp_profile_close()` is already integrated into ut_main, and enabled by using the `-p profile_filename` switch
+
+### Exmaple of using in ut_main
+
+- hdmiProfile.yml
+
+```yaml
+hdmicec:
+  config:
+    extendedEnumsSupported: false
+```
+
+- Passing a profile into the testing suite, will automatically open the profile
+
+```c
+./hdmi_cec -p hdmiProfile.yml
+```
+
+then in the testing code you would perform
+
+```c
+bool extendedEnumsSupported = ut_kvp_getBoolField( ut_kvp_profile_getInstance(), ""hdmicec/config/extendedEnumsSupported" ); 
+
+if ( extendedEnumsSupported == false )
+{
+   /* Complete suite is disabled due to supportExtendedEnums == false */
+    pSuite = UT_add_suite("test extended functions ", NULL, NULL );
+
+    UT_add_test(pSuite, "test extended bool", test_bool);
+    UT_add_test(pSuite, "test extended string", test_string);
+    UT_add_test(pSuite, "test extended uint32", test_uint32);
+}
+```
