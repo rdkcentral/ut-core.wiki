@@ -66,7 +66,7 @@ hdmicec:
 then in the testing code you would perform
 
 ```c
-bool extendedEnumsSupported = ut_kvp_getBoolField( ut_getPlatformProfile(), ""hdmicec/config/extendedEnumsSupported" ); 
+bool extendedEnumsSupported = ut_kvp_getBoolField( ut_kvp_profile_getInstance(), ""hdmicec/config/extendedEnumsSupported" ); 
 if ( extendedEnumsSupported == false )
 {
    /* Complete suite is disabled due to supportExtendedEnums == false */
