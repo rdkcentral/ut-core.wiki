@@ -27,12 +27,12 @@ The `ut_kvp_profile.h` header is an extension of the `ut_kvp` framework, specifi
 
 The header defines several macros for common assertion types:
 
-* `UT_ASSERT_EQUAL_KVP_BOOL(checkValue, key)`
-* `UT_ASSERT_EQUAL_KVP_UINT8(checkValue, key)`
-* `UT_ASSERT_EQUAL_KVP_UINT16(checkValue, key)`
-* `UT_ASSERT_EQUAL_KVP_UINT32(checkValue, key)`
-* `UT_ASSERT_EQUAL_KVP_UINT64(checkValue, key)`
-* `UT_ASSERT_EQUAL_KVP_STRING(checkValue, key)` 
+* `UT_ASSERT_EQUAL_KVP_PROFILE_BOOL(checkValue, key)`
+* `UT_ASSERT_EQUAL_KVP_PROFILE_UINT8(checkValue, key)`
+* `UT_ASSERT_EQUAL_KVP_PROFILE_UINT16(checkValue, key)`
+* `UT_ASSERT_EQUAL_KVP_PROFILE_UINT32(checkValue, key)`
+* `UT_ASSERT_EQUAL_KVP_PROFILE_UINT64(checkValue, key)`
+* `UT_ASSERT_EQUAL_KVP_PROFILE_STRING(checkValue, key)` 
 
 These macros compare a given `checkValue` against the value associated with the specified `key` in the KVP data structure. If the values don't match, an assertion failure is triggered.
 
