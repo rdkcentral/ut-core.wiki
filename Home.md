@@ -45,7 +45,7 @@ Help
 -f - <filename> - set the output filename for automated mode
 -t - List all tests run to a file
 -l - Set the log Path
--p - <profile_filename> - specify the profile to load YAML or JSON, also used by kvp_assert
+-p - <profile_filename> - specify the profile to load YAML or JSON, also used by kvp_profile
 -h - Help
 ```
 
