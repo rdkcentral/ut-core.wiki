@@ -81,7 +81,7 @@ Assertion failed: test_case_1/expected_result (expected: true, actual: false)
 
 ### Example of using in ut_main
 
-- hdmi_one_port_no_extendedEnums.yml - Expectation is this file is saved with the tests
+- `hdmi_one_port_no_extendedEnums.yml` - Expectation is this file is saved with the tests
 
 ```yaml
 hdmicec:
