@@ -79,26 +79,29 @@ Assertion failed: test_case_1/expected_result (expected: true, actual: false)
 
 `ut_kvp_profile_open()/ut_kvp_profile_close()` is already integrated into ut_main, and enabled by using the `-p profile_filename` switch
 
-### Exmaple of using in ut_main
+### Example of using in ut_main
 
-- hdmiProfile.yml
+- hdmi_one_port_no_extendedEnums.yml - Expectation is this file is saved with the tests
 
 ```yaml
 hdmicec:
-  config:
+  features:
     extendedEnumsSupported: false
+    dolbySupport: false
+    sinkDevice: false
+  ports: 1
 ```
 
 - Passing a profile into the testing suite, will automatically open the profile
 
 ```c
-./hdmi_cec -p hdmiProfile.yml
+./hdmi_cec -p hdmi_one_port_no_extendedEnums.yml
 ```
 
 then in the testing code you would perform
 
 ```c
-bool extendedEnumsSupported = ut_kvp_getBoolField( ut_kvp_profile_getInstance(), ""hdmicec/config/extendedEnumsSupported" ); 
+bool extendedEnumsSupported = ut_kvp_getBoolField( ut_kvp_profile_getInstance(), ""hdmicec/features/extendedEnumsSupported" ); 
 
 if ( extendedEnumsSupported == false )
 {
@@ -108,5 +111,12 @@ if ( extendedEnumsSupported == false )
     UT_add_test(pSuite, "test extended bool", test_bool);
     UT_add_test(pSuite, "test extended string", test_string);
     UT_add_test(pSuite, "test extended uint32", test_uint32);
+}
+...
+bool sinkNotSupported = ut_kvp_getBoolField( ut_kvp_profile_getInstance(), ""hdmicec/features/sinkDevice" ); 
+
+if ( sinkDevice == true )
+{
+    UT_add_test(pSuite, "sync device functions must return NOT_SUPPORTED", test_not_supported_sync);
 }
 ```
