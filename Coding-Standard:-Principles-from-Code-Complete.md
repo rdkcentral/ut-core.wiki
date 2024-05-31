@@ -1,6 +1,6 @@
 **Coding Standard: Principles from Code Complete (C/C++)**
 
-Here's a coding standard inspired by the principles in Steve McConnell's "Code Complete," aiming for clarity, maintainability, and robustness:
+This coding standard inspired by the principles in Steve McConnell's "Code Complete," aiming for clarity, maintainability, and robustness:
 
 **1. Layout and Formatting**
 
