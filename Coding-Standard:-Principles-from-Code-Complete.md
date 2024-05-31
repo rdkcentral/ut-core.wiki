@@ -213,6 +213,8 @@ Tools like linters (e.g., Clang-Tidy) and formatters (e.g., ClangFormat) can hel
 Added error handling for invalid file input in process_data() function. 
 ```
 
+See also [Commit Message: The 50/72 Rule: A Simple Guide](https://github.com/rdkcentral/ut-core/discussions/63)
+
 * **Pair Programming:** Involves two developers working on the same code simultaneously, sharing knowledge, catching errors, and improving design.
 
 * **Documentation:**
