@@ -1,8 +1,8 @@
-**Coding Standard: Principles from Code Complete (C/C++)**
+# Coding Standard: Principles from Code Complete (C/C++)
 
 This coding standard inspired by the principles in Steve McConnell's "Code Complete," aiming for clarity, maintainability, and robustness:
 
-**1. Layout and Formatting**
+## 1. Layout and Formatting
 
 * **Indentation:** Use consistent indentation (spaces, not tabs) to clearly show code structure.
 * **Line Length:** Keep lines to a reasonable length (around 80 characters).
@@ -25,14 +25,17 @@ if (x > 0)
     std::cout << "x is positive\n";
 ```
 
-**2. Naming Conventions**
+## 2. Naming Conventions
 
-* **Meaningful Names:**
+### Meaningful Names:
+
 ```c++
 int employee_count;    
 double total_revenue;   
 ```
-* **Pronounceable Names:**
+
+### Pronounceable Names:
+
 ```c
 // GOOD
 bool is_valid_input(int input);
@@ -40,22 +43,25 @@ bool is_valid_input(int input);
 // BAD
 bool chk_inp(int in); 
 ```
-* **Consistent Style:** Stick to a consistent naming convention, e.g., snake_case for variables and PascalCase for classes.
+### Consistent Style:
+
+Stick to a consistent naming convention, e.g., snake_case for variables and PascalCase for classes.
 
 ```c++
 double interest_rate;
 class BankAccount { /* ... */ };
 ```
 
-**3. Comments and Documentation**
+## 3. Comments and Documentation
 
-* **Clear Comments:**
+### Clear Comments:
+
 ```c
 // Calculate average temperature to assess if heating is needed (why)
 float avg_temperature = calculate_average(temperatures, num_readings);
 ```
 
-* **Doxygen Comments (C++):**
+### Doxygen Comments (C++):
 
 ```c++
 /**
@@ -69,9 +75,10 @@ double calculate_circle_area(double radius)
 }
 ```
 
-**4. Functions and Modules**
+## 4. Functions and Modules
 
-* **Cohesion:** 
+### Cohesion:
+
 ```c
 // GOOD (Single Responsibility)
 double calculate_tax(double price, double tax_rate) 
@@ -88,7 +95,7 @@ void process_order(Order* order)
 }
 ```
 
-* **Positive-Negative Coding Path (C++):**
+### Positive-Negative Coding Path (C++):
 
 ```c++
 int divide(int numerator, int denominator) 
@@ -104,8 +111,7 @@ int divide(int numerator, int denominator)
 }
 ```
 
-
-**5. Error Handling (C++):**
+## 5. Error Handling (C++):
 
 ```c++
 try 
@@ -117,11 +123,10 @@ catch (const std::runtime_error& e)
     std::cerr << "Error: " << e.what() << std::endl; // Clear error message
 }
 ```
-Absolutely! Let's dive into a more detailed explanation of those sections with relevant C/C++ examples:
 
-**6. Classes and Objects**
+## 6. Classes and Objects
 
-* **Encapsulation:**
+### Encapsulation:
 
 Encapsulation bundles data (attributes) and the operations that manipulate that data (methods) into a single unit, the class. This hides implementation details, making the code easier to understand and maintain.
 
@@ -144,7 +149,7 @@ public:
 
 In this example, the `balance` attribute is private, so it can only be modified or accessed through the public `deposit` and `getBalance` methods. This protects the internal state of the object.
 
-* **Inheritance:**
+### Inheritance:
 
 Inheritance allows you to create new classes (derived classes) that are based on existing classes (base classes). Derived classes inherit the properties and behaviors of the base class, promoting code reuse and establishing hierarchical relationships.
 
@@ -170,7 +175,7 @@ public:
 };
 ```
 
-* **Polymorphism:**
+### Polymorphism:
 
 Polymorphism enables you to use objects of different classes through a common interface. This flexibility is achieved through virtual functions (C++) or function pointers (C), allowing the same function call to behave differently based on the object's type.
 
@@ -183,9 +188,9 @@ animal2->makeSound(); // Output: Meow!
 ```
 
 
-**7. Testing and Quality Assurance**
+## 7. Testing and Quality Assurance
 
-* **Unit Tests:**
+### Unit Tests:
 
 Unit tests are small, isolated tests that verify the correctness of individual units of code (e.g., functions, methods).
 
@@ -197,17 +202,17 @@ TEST(MathTest, Addition) {
 }
 ```
 
-* **Code Reviews:**
+### Code Reviews:
 
 Code reviews involve having other developers examine your code to catch errors, improve code quality, and share knowledge.
 
-* **Automated Testing:**
+### Automated Testing:
 
 Tools like linters (e.g., Clang-Tidy) and formatters (e.g., ClangFormat) can help you automatically enforce coding standards and detect potential issues.
 
-**8. Collaboration and Communication**
+## 8. Collaboration and Communication
 
-* **Clear Commit Messages (Example):**
+### Clear Commit Messages (Example):
 
 ```
 Added error handling for invalid file input in process_data() function. 
@@ -215,13 +220,15 @@ Added error handling for invalid file input in process_data() function.
 
 See also [Commit Message: The 50/72 Rule: A Simple Guide](https://github.com/rdkcentral/ut-core/discussions/63)
 
-* **Pair Programming:** Involves two developers working on the same code simultaneously, sharing knowledge, catching errors, and improving design.
+### Pair Programming:
 
-* **Documentation:**
+Involves two developers working on the same code simultaneously, sharing knowledge, catching errors, and improving design.
+
+### Documentation:
     - Use comments within the code to explain complex logic or important decisions.
     - Create external documentation (README files, wikis, etc.) to provide an overview of the project, instructions for use, and API references.
 
-**Additional Considerations**
+### Additional Considerations
 
 * **Language-Specific Conventions:**  Follow the conventions and best practices specific to the programming language you're using.
 * **Performance:** Consider performance implications, but prioritize readability and maintainability over premature optimization.
