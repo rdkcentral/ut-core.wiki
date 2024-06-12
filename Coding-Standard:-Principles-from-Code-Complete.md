@@ -43,6 +43,7 @@ bool is_valid_input(int input);
 // BAD
 bool chk_inp(int in); 
 ```
+
 ### Consistent Style:
 
 Stick to a consistent naming convention, e.g., snake_case for variables and PascalCase for classes.
@@ -132,16 +133,19 @@ Encapsulation bundles data (attributes) and the operations that manipulate that 
 
 ```c++
 // Example (C++)
-class BankAccount {
+class BankAccount 
+{
 private: // Private members (encapsulated)
     double balance;
 
 public:
-    void deposit(double amount) {
+    void deposit(double amount) 
+    {
         balance += amount;
     }
     
-    double getBalance() const {
+    double getBalance() const 
+    {
         return balance;
     }
 };
@@ -151,25 +155,30 @@ In this example, the `balance` attribute is private, so it can only be modified 
 
 ### Inheritance:
 
-Inheritance allows you to create new classes (derived classes) that are based on existing classes (base classes). Derived classes inherit the properties and behaviors of the base class, promoting code reuse and establishing hierarchical relationships.
+Inheritance allows you to create new classes (derived classes) that are based on existing classes (base classes). Derived classes inherit the properties and behaviours of the base class, promoting code reuse and establishing hierarchical relationships.
 
 ```c++
 // Example (C++)
-class Animal { // Base class
+class Animal // Base class
+{
 public:
     virtual void makeSound() const = 0; // Pure virtual function 
 };
 
-class Dog : public Animal {  // Derived class (inherits from Animal)
+class Dog : public Animal // Derived class (inherits from Animal)
+{
 public:
-    void makeSound() const override {
+    void makeSound() const override 
+    {
         std::cout << "Woof!\n";
     }
 };
 
-class Cat : public Animal { // Derived class (inherits from Animal)
+class Cat : public Animal // Derived class (inherits from Animal)
+{
 public:
-    void makeSound() const override {
+    void makeSound() const override 
+    {
         std::cout << "Meow!\n";
     }
 };
@@ -196,7 +205,8 @@ Unit tests are small, isolated tests that verify the correctness of individual u
 
 ```c++
 // Example (using Google Test framework in C++)
-TEST(MathTest, Addition) {
+TEST(MathTest, Addition) 
+{
     EXPECT_EQ(add(2, 3), 5);
     EXPECT_EQ(add(-1, 1), 0);
 }
