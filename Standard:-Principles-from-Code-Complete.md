@@ -1,4 +1,4 @@
-# Coding Standard: Principles from Code Complete (C/C++)
+# Standard: Principles from Code Complete (C/C++)
 
 This coding standard inspired by the principles in Steve McConnell's "Code Complete," aiming for clarity, maintainability, and robustness:
 
