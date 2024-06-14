@@ -22,7 +22,7 @@ Once the documentation is approved testing requirements can be defined based on 
   - Includes specific tests designed to interact with external devices and evaluate component behavior.
   - Infrastructure: Requires specialized setup, either on engineers' desks or in dedicated racks, and runs on vendor-provided equipment.
 
-**Level 4: Layer-Specific In-Depth Testing( Isolated Layer, Pre-Automation) – OEM Level Test**
+**Level 4: Layer Integration Specific In-Depth Testing( Isolated Layer, Pre-Automation) – OEM Level Test**
 
 - **Purpose:** Comprehensive testing of a specific layer, focusing on performance, stress tolerance, and other in-depth requirements.
 - **Scope:**
