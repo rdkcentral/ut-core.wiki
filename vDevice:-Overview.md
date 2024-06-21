@@ -1,5 +1,3 @@
-# Overview
-
 ## Purpose:
 
    * Provides a software-based emulator for simulating environment of the target platform.
