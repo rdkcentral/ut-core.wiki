@@ -35,8 +35,8 @@ Designed to be modular and flexible, allowing for the testing and development of
 
 ```mermaid
 graph TD
-    subgraph EmulatorSystem
-        subgraph LifeCycle
+    subgraph System
+        subgraph High Level Overview
           EmulatorController[vDevice] --> |Initializes/Terminates| ModuleEmulator1[vComponent 1]
           EmulatorController --> |Initializes/Terminates| ModuleEmulator2[vComponent 2] 
           EmulatorController --> |Initializes/Terminates| ModuleEmulatorN[vComponent N]
@@ -46,7 +46,7 @@ graph TD
           EmulatorController --> |Starts/Stops| ModuleEmulator2 
           EmulatorController --> |Starts/Stops| ModuleEmulatorN
          end 
-        EmulatorController --> |Controls Plane Socket| ControlPlane[Control Plane]
+        EmulatorController --> |Control Plane Socket| ControlPlane[Control Plane]
         subgraph MessageSending
            ControlPlane -- Sends Messages --> ModuleEmulator1
            ControlPlane -- Sends Messages --> ModuleEmulator2
