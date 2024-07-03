@@ -41,12 +41,12 @@ These macros compare a given `checkValue` against the value associated with the 
 
 The header defines several macros for common get types:
 
-* `UT_KVP_PROFILE_GET_BOOL(key) ut_kvp_getBoolField(ut_kvp_profile_getInstance(), key)`
-* `UT_KVP_PROFILE_GET_UINT8(key) ut_kvp_getUInt8Field(ut_kvp_profile_getInstance(), key)`
-* `UT_KVP_PROFILE_GET_UINT16(key) ut_kvp_getUInt16Field(ut_kvp_profile_getInstance(), key)`
-* `UT_KVP_PROFILE_GET_UINT32(key) ut_kvp_getUInt32Field(ut_kvp_profile_getInstance(), key)`
-* `UT_KVP_PROFILE_GET_UINT64(key) ut_kvp_getUInt64Field(ut_kvp_profile_getInstance(), key)`
-* `UT_KVP_PROFILE_GET_LIST_COUNT(key) ut_kvp_getListCount(ut_kvp_profile_getInstance(), key)`
+* `UT_KVP_PROFILE_GET_BOOL(key)`
+* `UT_KVP_PROFILE_GET_UINT8(key)`
+* `UT_KVP_PROFILE_GET_UINT16(key)`
+* `UT_KVP_PROFILE_GET_UINT32(key)`
+* `UT_KVP_PROFILE_GET_UINT64(key)`
+* `UT_KVP_PROFILE_GET_LIST_COUNT(key)`
 * `UT_KVP_PROFILE_GET_STRING(key, pszReturnedString )`
 
 These macros provide `Get` functionality, to readability of the code by hiding `ut_kvp_profile_getInstance()` usage.
