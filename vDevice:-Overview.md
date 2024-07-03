@@ -1,49 +1,45 @@
-## Purpose:
+**Purpose:**
 
-   * Provides a software-based emulator for simulating environment of the target platform.
-   * Designed to be modular and flexible, allowing for the testing and development of various components.
+Provides a software-based **vDevice** for simulating the environment of the target platform.
+Designed to be modular and flexible, allowing for the testing and development of various components.
 
-## Key Components:
+**Key Components:**
 
- * **Emulator Controller:**
-     * The central orchestrator of the emulation system.
-     * Manages the lifecycle of module emulators (initializing, starting, and stopping).
-     * Handles the control plane socket, routing control messages to appropriate module emulators.
- * **Module Emulators:**
-     * Represent specific HAL / Operational module within the software stack.
-     * Receive and process control plane messages relevant to its specific domain.
-     * Can optionally run in standalone mode with their own control plane sockets.
+*   **vDevice Controller:**
+    *   The central orchestrator of the virtualised system.
+    *   Manages the lifecycle of **vComponent** instances (initialising, starting, and stopping).
+    *   Handles the control plane socket, routing control messages to appropriate **vComponent** instances.
+*   **vComponent:**
+    *   Represents a specific HAL / Operational module within the software stack.
+    *   Receives and processes control plane messages relevant to its specific domain.
+    *   Can optionally run in standalone mode with their own control plane sockets.
 
-## Architecture:
+**Architecture:**
 
-* **Modular Design:** Module emulators are packaged as component libraries, ideally moving towards `opkg` for easier integration.
-* **Centralized Control:** The Emulator Controller acts as the main coordinator.
-* **Unified Control Plane:** The Emulator Controller provides a common control plane socket for all modules.
+*   **Modular Design:** **vComponent** instances are packaged as component libraries, ideally moving towards `opkg` for easier integration.
+*   **Centralized Control:** The **vDevice Controller** acts as the main coordinator.
+*   **Unified Control Plane:** The **vDevice Controller** provides a common control plane socket for all modules.
 
-## System Workflow (Boot Sequence)
+**System Workflow (Boot Sequence)**
 
-1. **Initialization:**
-    * Emulator Controller starts up and loads configuration.
-2. **Module Registration:**
-    * Initialization and exit functions of each module emulator are registered with the Emulator Controller.
-3. **Control Plane Activation:**
-    * Emulator Controller initiates the control plane socket.
-4. **Component Startup:**
-    * Emulator Controller triggers the initialization (`init()` function) of all registered module emulators based on the provided platform profile. 
+1.  **Initialization:** **vDevice Controller** starts up and loads configuration.
+2.  **Component Registration:** Initialization and exit functions of each **vComponent** instance are registered with the **vDevice Controller.**
+3.  **Control Plane Activation:** **vDevice Controller** initiates the control plane socket.
+4.  **Component Startup:** **vDevice Controller** triggers the initialisation (`init()` function) of all registered **vComponent** instances based on the provided platform profile.
 
-## Considerations:
+**Considerations:**
 
-* **Platform Profile:** Ensure that the `platformProfile.yaml` format is well-defined, enabling flexible configuration of module emulators during startup.
-* **Control Plane Messages:** Clearly define the structure and types of control plane messages that the system will use.
-* **Documentation:** Thoroughly document each module emulator's API, supported control messages, and configuration options.
+*   **Platform Profile:** Ensure that the `platformProfile.yaml` format is well-defined, enabling flexible configuration of **vComponent** instances during startup.
+*   **Control Plane Messages:** Clearly define the structure and types of control plane messages that the system will use.
+*   **Documentation:** Thoroughly document each **vComponent** instance's API, supported control messages, and configuration options.
 
 ```mermaid
 graph TD
     subgraph EmulatorSystem
         subgraph LifeCycle
-          EmulatorController[Emulator Controller] --> |Initializes/Terminates| ModuleEmulator1[Module Emulator 1]
-          EmulatorController --> |Initializes/Terminates| ModuleEmulator2[Module Emulator 2] 
-          EmulatorController --> |Initializes/Terminates| ModuleEmulatorN[Module Emulator N]
+          EmulatorController[vDevice] --> |Initializes/Terminates| ModuleEmulator1[vComponent 1]
+          EmulatorController --> |Initializes/Terminates| ModuleEmulator2[vComponent 2] 
+          EmulatorController --> |Initializes/Terminates| ModuleEmulatorN[vComponent N]
          end 
          subgraph Starting/Stopping
           EmulatorController --> |Starts/Stops| ModuleEmulator1
