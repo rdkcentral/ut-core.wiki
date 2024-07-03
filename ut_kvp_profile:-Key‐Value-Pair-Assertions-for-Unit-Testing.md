@@ -5,6 +5,7 @@ The `ut_kvp_profile.h` header is an extension of the `ut_kvp` framework, specifi
 * **Simplified Assertions:** Provides a concise syntax for common assertions (equality checks, string comparisons, etc.) using KVPs.
 * **Test Case Configuration:** Enables loading of expected test results from YAML/JSON files for easy management and maintenance.
 * **Error Reporting:** Integrates with the `ut_log` module to provide clear and informative error messages upon assertion failures.
+* **Integration with ut-core:** ut_kvp_profile support is provided by **default** when using ut-core via the `-p` switch.
 
 ## Functions
 
@@ -32,9 +33,23 @@ The header defines several macros for common assertion types:
 * `UT_ASSERT_EQUAL_KVP_PROFILE_UINT16(checkValue, key)`
 * `UT_ASSERT_EQUAL_KVP_PROFILE_UINT32(checkValue, key)`
 * `UT_ASSERT_EQUAL_KVP_PROFILE_UINT64(checkValue, key)`
-* `UT_ASSERT_EQUAL_KVP_PROFILE_STRING(checkValue, key)` 
+* `UT_ASSERT_EQUAL_KVP_PROFILE_STRING(checkValue, key)`
 
 These macros compare a given `checkValue` against the value associated with the specified `key` in the KVP data structure. If the values don't match, an assertion failure is triggered.
+
+## Get Field Marcos
+
+The header defines several macros for common get types:
+
+* `UT_KVP_PROFILE_GET_BOOL(key) ut_kvp_getBoolField(ut_kvp_profile_getInstance(), key)`
+* `UT_KVP_PROFILE_GET_UINT8(key) ut_kvp_getUInt8Field(ut_kvp_profile_getInstance(), key)`
+* `UT_KVP_PROFILE_GET_UINT16(key) ut_kvp_getUInt16Field(ut_kvp_profile_getInstance(), key)`
+* `UT_KVP_PROFILE_GET_UINT32(key) ut_kvp_getUInt32Field(ut_kvp_profile_getInstance(), key)`
+* `UT_KVP_PROFILE_GET_UINT64(key) ut_kvp_getUInt64Field(ut_kvp_profile_getInstance(), key)`
+* `UT_KVP_PROFILE_GET_LIST_COUNT(key) ut_kvp_getListCount(ut_kvp_profile_getInstance(), key)`
+* `UT_KVP_PROFILE_GET_STRING(key, pszReturnedString )`
+
+These macros provide `Get` functionality, to readability of the code by hiding `ut_kvp_profile_getInstance()` usage.
 
 ## Example Usage
 
@@ -73,7 +88,6 @@ would result in a log message similar to:
 ```
 Assertion failed: test_case_1/expected_result (expected: true, actual: false)
 ```
-
 
 ## Integrations with ut_main
 
