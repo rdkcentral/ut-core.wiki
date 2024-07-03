@@ -1,16 +1,16 @@
 Git Flow provides a structured branching model for managing software releases. Here's how you can use it to create a fixed tag release:
 
-## **Start a Release Branch:**
+## Start a Release Branch
 
    * Use `git flow release start <release-name>` (e.g., `git flow release start 1.2.0`)
    * This creates a new branch (e.g., `release/1.2.0`) from the `develop` branch.
 
-## **Work on the Release:**
+## Work on the Release
 
    * This branch is dedicated to finalizing the release, fixing bugs, and preparing release notes.
    * Do not add new features here; those should be targeted to `develop` for the next release.
 
-## **Finish the Release:**
+## Finish the Release
 
    * When the release is ready, use `git flow release finish <release-name>`, (note:`<release-name` is optional)
    * This performs several actions:
@@ -19,14 +19,14 @@ Git Flow provides a structured branching model for managing software releases. H
       * Merges `release/1.2.0` back into `develop` to keep it up-to-date
       * Deletes the `release/1.2.0` branch
 
-## **Push Changes:**
+## Push Changes
 
  - Assuming your default remote is `origin`, and you're on `main` branch
    * Use `git push --tags` to push the tag and `main` branch to your remote repository.
    * Use `git checkout develop` to check out the develop branch
    * Use `git push` to push the develop branch
 
-**Example:**
+### Example
 
 ```bash
 # Start the release
@@ -54,14 +54,14 @@ git checkout main # swaps branch to main
 git push # pushes main
 ```
 
-## **Benefits of Using Git Flow Release:**
+## Benefits of Using Git Flow Release
 
 * **Clear Structure:** Provides a well-defined workflow for managing releases.
 * **Dedicated Branch:**  The `release` branch isolates release-related work from ongoing development.
 * **Version Tracking:**  Tags make it easy to identify and roll back to specific releases.
 * **Automation:** Git Flow commands automate the merging and tagging process.
 
-## **Additional Tips:**
+## Additional Tips
 
 * **Hotfixes:** Use `git flow hotfix` to quickly address critical issues in production releases.
 * **Support Branches:** Use `git flow support` to maintain older releases.
