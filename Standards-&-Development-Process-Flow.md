@@ -1,16 +1,21 @@
+## Coding Standards
 
 Coding Standards: Useful reading on coding standards
-
-## Coding Standards
 
 - [Principles from Code Complete](https://github.com/rdkcentral/ut-core/wiki/Coding-Standard:-Principles-from-Code-Complete)
 - [Issue Description Requirements](https://github.com/rdkcentral/ut-core/wiki/Standards:-Issue-Description-Requirements)
 - [Single Source of Truth - HAL Interfaces and Testing Suites](https://github.com/rdkcentral/ut-core/wiki/Standards:-Single-Source-of-Truth-%E2%80%90-HAL-Interfaces-and-Testing-Suites)
 
+## FAQ
+
+The FAQ section provides quick answers to common questions, saving users time and effort. Organized by topic, it offers easy access to essential information. 
+
+- [FAQ: Git Flow Support for Multiple mainlines](https://github.com/rdkcentral/ut-core/wiki/FAQ:-Git-Flow-Support-for-Multiple-mainlines)
+- [FAQ: Release Engineers: Performing a release with git flow](https://github.com/rdkcentral/ut-core/wiki/FAQ:-Release-Engineers:-Performing-a-release-with-git-flow)
+
 ## Doxygen
 
 - [Doxygen: Crafting Excellent Documentation](https://github.com/rdkcentral/ut-core/wiki/Standards:-Doxygen:-Crafting-Excellent-Documentation)
-
 
 ## Testing
 
