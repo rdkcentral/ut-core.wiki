@@ -31,7 +31,7 @@ This guide exists to empower teams using GitHub to communicate project progress 
 **Summary:** This milestone focuses on improving user retention by enhancing the onboarding experience for new customers.
 ```
 
-3. **Key Deliverables (Bulleted List):**
+## 3. **Key Deliverables (Bulleted List):**
 
    * List the 3-5 most significant features, functionalities, or outcomes that define the milestone's success.
    * Use `[ ]` - This allows in the github UI to click on tasks completed
