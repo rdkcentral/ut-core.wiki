@@ -138,15 +138,16 @@ Below is the text that can be pasted in as a template.
 * [ ] Design and launch initial user interface (#68)
 * [ ] Set up analytics tracking for key user actions (#71)
 
-**Success Metrics:**
+**Success Metrics:(Optional)**
 
 * At least 50 beta users actively using the platform
 * Positive feedback on core features from at least 75% of beta users
 
 **Due Date:** September 30, 2024 - This should be set in the milestone meta-data.
 
-**Additional Notes:** 
+**Additional Notes:(Optional)** 
 * Dependent on completion of API backend by the development team.
 * Potential risk: Limited resources for user testing and feedback collection.
 ```
+
 Remember, you can always customize this template further to suit your team's specific needs and workflow.
