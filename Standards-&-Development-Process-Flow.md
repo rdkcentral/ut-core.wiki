@@ -3,8 +3,17 @@
 Coding Standards: Useful reading on coding standards
 
 - [Principles from Code Complete](https://github.com/rdkcentral/ut-core/wiki/Coding-Standard:-Principles-from-Code-Complete)
-- [Issue Description Requirements](https://github.com/rdkcentral/ut-core/wiki/Standards:-Issue-Description-Requirements)
+
+## Using GitHub
+
+### Github General Information
+
 - [Single Source of Truth - HAL Interfaces and Testing Suites](https://github.com/rdkcentral/ut-core/wiki/Standards:-Single-Source-of-Truth-%E2%80%90-HAL-Interfaces-and-Testing-Suites)
+
+### Standards on usage of Github
+
+- [Milestone Description Guideline](https://github.com/rdkcentral/ut-core/wiki/Standards:-Milestone-Description-Guideline)
+- [Issue Description Requirements](https://github.com/rdkcentral/ut-core/wiki/Standards:-Issue-Description-Requirements)
 
 ## FAQ
 
