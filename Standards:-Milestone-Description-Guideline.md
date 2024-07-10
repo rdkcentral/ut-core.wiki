@@ -20,7 +20,7 @@ This guide exists to empower teams using GitHub to communicate project progress 
 2.5.0 - Major Feature Upgrade.
 ```
 
-## 2. **Contextual Summary (1-3 sentences):**
+## 2. Contextual Summary (1-3 sentences):
 
    * Explain the "why" behind the milestone. What overall goal does it serve within the project?
    * Briefly mention the target audience or impact area if relevant.
@@ -33,7 +33,7 @@ This guide exists to empower teams using GitHub to communicate project progress 
 This milestone focuses on improving user retention by enhancing the onboarding experience for new customers.
 ```
 
-## 3. **Key Deliverables (Bulleted List):**
+## 3. Key Deliverables (Bulleted List)
 
    * List the 3-5 most significant features, functionalities, or outcomes that define the milestone's success.
    * Use `[ ]` - This allows in the github UI to click on tasks completed
@@ -44,7 +44,8 @@ This milestone focuses on improving user retention by enhancing the onboarding e
 ### Example
 
 ```markdown
-## Key Deliverables (Bulleted List):
+## Key Deliverables (Bulleted List)
+
   * [ ] Implement basic user authentication and authorization (#45)
   * [ ] Build core product functionality for content creation and sharing (#52)
   * [ ] Design and launch initial user interface (#68)
