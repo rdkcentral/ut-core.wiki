@@ -28,7 +28,9 @@ This guide exists to empower teams using GitHub to communicate project progress 
 ### Example: 
 
 ```yaml
-**Summary:** This milestone focuses on improving user retention by enhancing the onboarding experience for new customers.
+## Summary
+
+This milestone focuses on improving user retention by enhancing the onboarding experience for new customers.
 ```
 
 ## 3. **Key Deliverables (Bulleted List):**
@@ -57,7 +59,8 @@ This guide exists to empower teams using GitHub to communicate project progress 
 ### Example:
 
 ```markdown
-**Success Metrics:**
+## Success Metrics
+
  * At least 50 beta users actively using the platform
  * Positive feedback on core features from at least 75% of beta users
 ```
@@ -71,7 +74,9 @@ This guide exists to empower teams using GitHub to communicate project progress 
 ### Example
 
 ```yaml
-**Due Date:** September 30, 2024
+## Due Date (GitHub MetaData)
+
+September 30, 2024
 ```
 
 ## 6. **Additional Notes (Optional):**
@@ -82,7 +87,8 @@ This guide exists to empower teams using GitHub to communicate project progress 
 ### Example
 
 ```markdown
-**Additional Notes:** 
+## Additional Notes
+
   * Dependent on completion of API backend by the development team.
   * Potential risk: Limited resources for user testing and feedback collection.
 ```
@@ -97,55 +103,62 @@ This guide exists to empower teams using GitHub to communicate project progress 
 
 Below is the text that can be pasted in as a template.
 
-```markdown
-## <Semantic Version Tag> - <Milestone Title>
+### GitHub Metadata Fields
 
-**Summary:** 
+**Title:** <Semantic Version Tag> - <Milestone Title>\n
+**Due date (optional):** dd/mm/yyyy\n
+**Description:**\n
+
+```markdown
+## Summary
 
 *Briefly describe the purpose of the milestone and its impact on the project.*
 
-**Key Deliverables:**
+## Key Deliverables
 
 * [ ] <Deliverable 1> (Issue/PR #)
 * [ ] <Deliverable 2> (Issue/PR #)
 * [ ] <Deliverable 3> (Issue/PR #)
 * [ ] ...
 
-**Success Metrics (Optional):**
+## Success Metrics (Optional)
 
 * <Metric 1>
 * <Metric 2>
 * ...
 
-**Due Date:** <Target Completion Date>
-
-**Additional Notes (Optional):**
+## Additional Notes (Optional)
 
 * <Dependencies, Risks, Challenges>
 ```
 
-### Example of a filled out template
+## Example populated template
+
+### Github Fields
+
+**Title:** 1.0.0 - Initial Release\n
+**Due date (optional):** 30/10/2024\n 
+**Description:**\n
 
 ```markdown
-## v1.0.0 - Initial Release
+### Summary
 
-**Summary:** This milestone marks the official launch of our product, introducing core features and functionality to the market. 
+This milestone marks the official launch of our product, introducing core features and functionality to the market. 
 
-**Key Deliverables:**
+### Key Deliverables
 
 * [ ] Implement basic user authentication and authorization (#45)
 * [ ] Build core product functionality for content creation and sharing (#52)
 * [ ] Design and launch initial user interface (#68)
 * [ ] Set up analytics tracking for key user actions (#71)
 
-**Success Metrics:(Optional)**
+### Success Metrics:(Optional)
 
 * At least 50 beta users actively using the platform
 * Positive feedback on core features from at least 75% of beta users
 
-**Due Date:** September 30, 2024 - This should be set in the milestone meta-data.
+### Additional Notes:(Optional)
 
-**Additional Notes:(Optional)** 
 * Dependent on completion of API backend by the development team.
 * Potential risk: Limited resources for user testing and feedback collection.
 ```
