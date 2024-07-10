@@ -1,61 +1,71 @@
-## GitHub Issue Description Guidelines
+# GitHub Issue Best Practices: Writing Clear and Actionable Issues & Feature Requests
 
-### Core Principles:
+## Why Issue Quality Matters
 
-1. **Problem-Focused:** Clearly articulate the problem or challenge the issue addresses. What's broken, missing, or needs improvement?
-2. **Outcome-Oriented:** Describe the desired outcome or goal of the issue, not the specific solution. What change should the user or system experience after this issue is resolved?
-3. **Clear Acceptance Criteria:** Define specific, measurable conditions that must be met for the issue to be considered complete. This helps ensure everyone understands what "done" looks like.
-4. **Breakdown and Prioritize:** Break down complex issues into smaller, manageable tasks. Prioritize issues based on their impact and alignment with project goals.
+* **Clear Communication:** Well-written issues and feature requests ensure everyone understands the requirements and context within the project.
+* **Efficient Collaboration:** Good documentation helps developers prioritize their efforts, leading to faster resolution times.
+* **Trackable Progress:**  Clearly defined issues and features make it easier to track progress and assess project status.
 
-### Template for GitHub Issue Descriptions:
+## Core Principles for Effective Issues & Feature Requests
+
+1. **Problem or Opportunity-Focused:** Describe the specific problem you're facing or the opportunity for enhancement. Be detailed and provide relevant context.
+2. **Concise and Actionable:** Clearly state what needs to be fixed or implemented to address the problem/opportunity.
+
+## Issue Template (Recommended)
 
 ```markdown
-## Issue Title: <Concise title summarizing the problem>
+## Issue Title: <Short summary of the problem>
 
 ### Description:
 
-**Problem:** <Clearly state the problem or challenge this issue addresses.>
-**Why it Matters:** <Explain why this issue is important to fix and its impact on users or the project.>
-**Desired Outcome:** <Describe the specific change or improvement that should occur after this issue is resolved.>
+**Problem:** <What's going wrong? Be specific.>
 
-### Acceptance Criteria:
+**Steps to Reproduce:** <If applicable, list the steps to recreate the issue.>
+
+**Expected Behavior:** <Explain what should happen instead of the current behavior.>
+
+**Actual Behavior:** <Describe what is currently happening.>
+
+### Notes (Optional):
+* <Any other helpful info, links, or screenshots>
+```
+
+## Feature Request Template (Recommended):
+
+```markdown
+## Feature Request: <Short summary of the feature>
+
+### Description:
+
+**Problem/Opportunity:** <Describe the user need or problem this feature solves/improves.>
+
+**Proposed Solution:** <Explain your idea for the feature and how it addresses the problem/opportunity.>
+
+### Acceptance Criteria: (Optional)
 
 * <Specific condition 1>
 * <Specific condition 2>
 * ...
 
 ### Additional Notes (Optional):
-
-* <Contextual information, relevant links, screenshots, etc.>
+* <Mockups, sketches, wireframes, etc.>
 ```
 
-### Example:
+### Examples of Good and Bad Feature Requests
 
-```markdown
-## Issue Title: Slow Page Load Time on Product Details Page
+| Bad Feature Request | Good Feature Request |
+|---|---|
+| **Title:** "Add more stuff" | **Title:** "Add a "Dark Mode" toggle to the user interface" |
+| **Description:** "We need more features." | **Description:**  Many users have requested a dark mode option to reduce eye strain, especially during nighttime usage. This feature would improve accessibility and user experience. |
 
-### Description:
+## Additional Tips
 
-**Problem:** The product details page takes more than 5 seconds to load, leading to a poor user experience.
-**Why it Matters:** Slow page load times cause frustration and increase bounce rates, impacting sales.
-**Desired Outcome:** The product details page should load in under 2 seconds for 90% of users.
+* **Prioritize:** Not all features can be implemented at once. Discuss and prioritize requests based on their impact and feasibility.
+* **Collaborate:** Encourage feedback and discussion from the team and stakeholders to refine feature requests.
+* **Keep it Updated:** As development progresses, update feature requests with new information or changes in scope.
 
-### Acceptance Criteria:
+### Let's Write Better Issues and Feature Requests Together!
 
-* Page load time is consistently under 2 seconds in various network conditions (3G, 4G, WiFi).
-* No critical errors or warnings are reported in browser developer tools during page load.
-* All product images and descriptions load completely.
+By following these guidelines, we can improve our communication and collaboration, leading to more focused development and successful project outcomes.  
 
-### Additional Notes:
-
-* Attach performance profile screenshots from different browsers.
-* Link to relevant Google Analytics data showing bounce rate correlation.
-```
-
-### Key Tips:
-
-* **Use clear and concise language.** Avoid jargon and technical terms that non-technical stakeholders may not understand.
-* **Keep the description focused.** Stick to the core problem and desired outcome. Use separate issues for related but distinct tasks.
-* **Involve stakeholders.** Encourage discussion and feedback on the issue description to ensure everyone is on the same page.
-
-By following these guidelines, you'll create issue descriptions that are clear, actionable, and aligned with your project's goals.
+**Questions? Feedback?** Reach out to your team lead or project manager for assistance.
