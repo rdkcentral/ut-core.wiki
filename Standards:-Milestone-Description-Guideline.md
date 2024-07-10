@@ -93,7 +93,7 @@ This guide exists to empower teams using GitHub to communicate project progress 
 * **Organized Tracking:** It makes it easy to track the evolution of your project through milestones.
 * **Consistent Expectations:**  It sets clear expectations for what kind of changes users can anticipate. 
 
-## Full Template
+## 7. Template (Paste-able)
 
 Below is the text that can be pasted in as a template.
 
