@@ -13,6 +13,7 @@ Coding Standards: Useful reading on coding standards
 
 ### Standards on usage of Github
 
+- [Standards: Commit Message: The 50-72 Rule: A Simple Guide](https://github.com/rdkcentral/ut-core/wiki/Standards:-Commit-Message:-The-50-72-Rule:-A-Simple-Guide)
 - [Standards: Milestone Description Guideline](https://github.com/rdkcentral/ut-core/wiki/Standards:-Milestone-Description-Guideline)
 - [Standards: Issue Description Guideline](https://github.com/rdkcentral/ut-core/wiki/Standards:-Issue-Description-Guideline)
 - [Standards: Forking And Branching](https://github.com/rdkcentral/ut-core/wiki/Standards:-Forking-And-Branching)
