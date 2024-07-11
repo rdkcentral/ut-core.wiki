@@ -3,6 +3,7 @@
 Coding Standards: Useful reading on coding standards
 
 - [Principles from Code Complete](https://github.com/rdkcentral/ut-core/wiki/Coding-Standard:-Principles-from-Code-Complete)
+- [Dynamically Installable Plugins In C](https://github.com/rdkcentral/ut-core/wiki/Standards:-Dynamically-Installable-Plugins-In-C)
 
 ## Using GitHub
 
