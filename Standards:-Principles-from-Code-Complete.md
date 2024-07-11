@@ -2,6 +2,8 @@
 
 This coding standard inspired by the principles in Steve McConnell's "Code Complete," aiming for clarity, maintainability, and robustness:
 
+- "Effective software construction practices are crucial for maintaining code quality."
+
 ## 1. Layout and Formatting
 
 * **Indentation:** Use consistent indentation (spaces, not tabs) to clearly show code structure.
@@ -243,3 +245,7 @@ Involves two developers working on the same code simultaneously, sharing knowled
 * **Language-Specific Conventions:**  Follow the conventions and best practices specific to the programming language you're using.
 * **Performance:** Consider performance implications, but prioritize readability and maintainability over premature optimization.
 * **Security:** Write secure code by following best practices to prevent vulnerabilities (e.g., input validation, sanitization).
+
+### References
+
+- McConnell, S. (2004). *Code Complete: A Practical Handbook of Software Construction* (2nd ed.). Microsoft Press. Retrieved from https://github.com/media-lib/prog_lib/blob/master/general/Steve%20McConnell%20-%20Code%20Complete%20(2nd%20edition).pdf
