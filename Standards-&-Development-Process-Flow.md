@@ -13,8 +13,9 @@ Coding Standards: Useful reading on coding standards
 
 ### Standards on usage of Github
 
-- [Milestone Description Guideline](https://github.com/rdkcentral/ut-core/wiki/Standards:-Milestone-Description-Guideline)
-- [Issue Description Guideline](https://github.com/rdkcentral/ut-core/wiki/Standards:-Issue-Description-Guideline)
+- [Standards: Milestone Description Guideline](https://github.com/rdkcentral/ut-core/wiki/Standards:-Milestone-Description-Guideline)
+- [Standards: Issue Description Guideline](https://github.com/rdkcentral/ut-core/wiki/Standards:-Issue-Description-Guideline)
+- [Standards: Forking And Branching](https://github.com/rdkcentral/ut-core/wiki/Standards:-Forking-And-Branching)
 
 ## FAQ
 
