@@ -16,12 +16,17 @@ Here are some of the key modules within ut-core that you can explore in more det
 
 * **Standards:** Useful reading on coding standards used
     * [Standards-&-Development-Process-Flow](https://github.com/rdkcentral/ut-core/wiki/1.-Standards-&-Development-Process-Flow)
-* **ut_kvp:**  A flexible key-value pair framework for representing and managing data.
-    * [[ut_kvp: A Flexible Key-Value Pair Framework](https://github.com/rdkcentral/ut-core/wiki/ut_kvp:-A-Flexible-Key%E2%80%90Value-Pair-Framework)]
 * **ut_kvp_profile:** A flexible profile extension to check kvp values
     * [[ut_kvp_profile: Key‐Value Pair Profile for Unit Testing](https://github.com/rdkcentral/ut-core/wiki/ut_kvp_profile:-Key%E2%80%90Value-Pair-Assertions-for-Unit-Testing)]
 * **FAQ:** Frequently Asked Questions
     * [Question and Answers](https://github.com/rdkcentral/ut-core/discussions/categories/q-a)
+
+### ut-control
+
+Control features have moved to a separate repo [ut-control](https://github.com/rdkcentral/ut-control)
+
+* **ut_kvp:**  A flexible key-value pair framework for representing and managing data.
+    * [[ut_kvp: A Flexible Key-Value Pair Framework](https://github.com/rdkcentral/ut-control/wiki/ut_kvp:-A-Flexible-Key%E2%80%90Value-Pair-Framework)]
 
 *(More subpages can be added here as you document additional ut-core modules)*
 
