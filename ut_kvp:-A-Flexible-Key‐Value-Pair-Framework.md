@@ -4,6 +4,8 @@ The `ut_kvp` module is a versatile component within the RDK Central project. It 
 * **Pass Parameters:** Efficiently pass data between different components or functions.
 * **Manage Structured Data:** Represent hierarchical or complex data structures in a readable format.
 
+[Repo:ut-control](https://github.com/rdkcentral/ut-control)
+
 ## Key Concepts
 
 * **Key-Value Pairs (KVPs):** The fundamental building block of the framework. A KVP associates a key (a string identifier) with a corresponding value (which can be a string, number, boolean, or array).
