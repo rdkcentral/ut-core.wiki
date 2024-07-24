@@ -79,5 +79,5 @@ The header defines several macros for common get types:
 For more detailed information of operation see the header file []()
 
 * You should also be aware that `!include` is supported in the yaml files see [ut_kvp: Support for Includes in YAML files](https://github.com/rdkcentral/ut-control/wiki/ut_kvp:-Support-for-Includes-in-YAML-files)
-* And also that upgrades to the system are coming to allow multiple profile support e.g. `-p a.yaml -p b.yaml` See: #78 
+* And also that upgrades to the system are coming to allow multiple profile support e.g. `-p a.yaml -p b.yaml` See: [#78](https://github.com/rdkcentral/ut-core/issues/78) 
 
