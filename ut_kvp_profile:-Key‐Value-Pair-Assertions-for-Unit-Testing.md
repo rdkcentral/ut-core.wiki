@@ -76,8 +76,9 @@ The header defines several macros for common get types:
 * `UT_KVP_PROFILE_GET_LIST_COUNT(key)`
 * `UT_KVP_PROFILE_GET_STRING(key, pszReturnedString )`
 
-For more detailed information of operation see the header file []()
+For more detailed information of operation see the header file [ut_kvp_profile.h](https://github.com/rdkcentral/ut-core/blob/develop/include/ut_kvp_profile.h)
 
-* You should also be aware that `!include` is supported in the yaml files see [ut_kvp: Support for Includes in YAML files](https://github.com/rdkcentral/ut-control/wiki/ut_kvp:-Support-for-Includes-in-YAML-files)
-* And also that upgrades to the system are coming to allow multiple profile support e.g. `-p a.yaml -p b.yaml` See: [#78](https://github.com/rdkcentral/ut-core/issues/78) 
+- `!include` is supported in the yaml files see [ut_kvp: Support for Includes in YAML files](https://github.com/rdkcentral/ut-control/wiki/ut_kvp:-Support-for-Includes-in-YAML-files), it is extremely important that shared features are segmented into independent files.
+- Upgrades to the system are coming to allow multiple profile support e.g. `-p a.yaml -p b.yaml` See: [#78](https://github.com/rdkcentral/ut-core/issues/78) 
+- For detailed information on the `ut_kvp` module see [ut_kvp: A Flexible Key-Value-Pair Framework](https://github.com/rdkcentral/ut-control/wiki/ut_kvp:-A-Flexible-Key%E2%80%90Value-Pair-Framework)
 
