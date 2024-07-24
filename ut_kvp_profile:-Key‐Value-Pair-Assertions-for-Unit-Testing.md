@@ -7,22 +7,49 @@ The `ut_kvp_profile.h` header is an extension of the `ut_kvp` framework, specifi
 * **Error Reporting:** Integrates with the `ut_log` module to provide clear and informative error messages upon assertion failures.
 * **Integration with ut-core:** ut_kvp_profile support is provided by **default** when using ut-core via the `-p` switch.
 
-## Functions
+## Example Usage
 
-### `ut_kvp_profile_open(char *fileName)`
+1. **Create a Configuration File:**
 
-* **Purpose:** Opens a YAML/JSON configuration file containing expected test results.
-* **Parameters:**
-    * `fileName`: The path to the configuration file.
-* **Returns:** A `ut_kvp_status_t` value indicating success or failure.
+```yaml
+test_case_1:
+  expected_result: true
+test_case_2:
+  expected_result: 12345
+```
 
-### `ut_kvp_profile_close()`
+2. **Start the test and specify the profile file**
 
-* **Purpose:** Closes the currently open assertion configuration file.
+- Passing a profile into the testing suite, will automatically open the profile
 
-### `ut_kvp_profile_getInstance()`
+```c
+./hdmi_cec -p hdmi_one_port_no_extendedEnums.yml
+```
 
-* **Purpose:** Returns the current `ut_kvp_instance_t` object containing the parsed KVP data.
+3. **Use Assertions:**
+
+Macro's are now active and available for use in the test suite.
+
+```c
+bool result = my_function();
+UT_ASSERT_EQUAL_KVP_PROFILE_BOOL(result, "test_case_1/expected_result");
+```
+
+## Detail on how it works.
+
+### Integration with ut_log
+
+The `ut_kvp_profile` module seamlessly integrates with the `ut_log` module to provide informative logging upon assertion failures. For example, the following code:
+
+```c
+UT_ASSERT_EQUAL_KVP_PROFILE_BOOL(false, "test_case_1/expected_result");
+```
+
+would result in a log message similar to:
+
+```
+Assertion failed: test_case_1/expected_result (expected: true, actual: false)
+```
 
 ## Assertion Macros
 
@@ -49,88 +76,8 @@ The header defines several macros for common get types:
 * `UT_KVP_PROFILE_GET_LIST_COUNT(key)`
 * `UT_KVP_PROFILE_GET_STRING(key, pszReturnedString )`
 
-These macros provide `Get` functionality, to readability of the code by hiding `ut_kvp_profile_getInstance()` usage.
+For more detailed information of operation see the header file []()
 
-## Example Usage
+* You should also be aware that `!include` is supported in the yaml files see [ut_kvp: Support for Includes in YAML files](https://github.com/rdkcentral/ut-control/wiki/ut_kvp:-Support-for-Includes-in-YAML-files)
+* And also that upgrades to the system are coming to allow multiple profile support e.g. `-p a.yaml -p b.yaml` See: #78 
 
-1. **Create a Configuration File:**
-
-```yaml
-test_case_1:
-  expected_result: true
-test_case_2:
-  expected_result: 12345
-```
-
-2. **Open the File:**
-
-```c
-ut_kvp_profile_open("my_test_config.yaml");
-```
-
-3. **Use Assertions:**
-
-```c
-bool result = my_function();
-UT_ASSERT_EQUAL_KVP_PROFILE_BOOL(result, "test_case_1/expected_result");
-```
-
-## Integration with ut_log
-
-The `ut_kvp_profile` module seamlessly integrates with the `ut_log` module to provide informative logging upon assertion failures. For example, the following code:
-
-```c
-UT_ASSERT_EQUAL_KVP_PROFILE_BOOL(false, "test_case_1/expected_result");
-```
-
-would result in a log message similar to:
-
-```
-Assertion failed: test_case_1/expected_result (expected: true, actual: false)
-```
-
-## Integrations with ut_main
-
-`ut_kvp_profile_open()/ut_kvp_profile_close()` is already integrated into ut_main, and enabled by using the `-p profile_filename` switch
-
-### Example of using in ut_main
-
-- `hdmi_one_port_no_extendedEnums.yml` - Expectation is this file is saved with the tests
-
-```yaml
-hdmicec:
-  features:
-    extendedEnumsSupported: false
-    dolbySupport: false
-    sinkDevice: false
-  ports: 1
-```
-
-- Passing a profile into the testing suite, will automatically open the profile
-
-```c
-./hdmi_cec -p hdmi_one_port_no_extendedEnums.yml
-```
-
-then in the testing code you would perform
-
-```c
-bool extendedEnumsSupported = ut_kvp_getBoolField( ut_kvp_profile_getInstance(), ""hdmicec/features/extendedEnumsSupported" ); 
-
-if ( extendedEnumsSupported == false )
-{
-   /* Complete suite is disabled due to supportExtendedEnums == false */
-    pSuite = UT_add_suite("test extended functions ", NULL, NULL );
-
-    UT_add_test(pSuite, "test extended bool", test_bool);
-    UT_add_test(pSuite, "test extended string", test_string);
-    UT_add_test(pSuite, "test extended uint32", test_uint32);
-}
-...
-bool sinkNotSupported = ut_kvp_getBoolField( ut_kvp_profile_getInstance(), ""hdmicec/features/sinkDevice" ); 
-
-if ( sinkDevice == true )
-{
-    UT_add_test(pSuite, "sync device functions must return NOT_SUPPORTED", test_not_supported_sync);
-}
-```
