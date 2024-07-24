@@ -10,7 +10,7 @@
 * **Integration with CI/CD:** Seamlessly integrate ut-core into your continuous integration and continuous delivery pipelines for automated testing.
 * **Extensibility:** Extend ut-core's functionality by developing custom modules or plugins.
 
-## Documentation Subpages
+## Documentation
 
 Here are some of the key modules within ut-core that you can explore in more detail:
 
@@ -20,6 +20,8 @@ Here are some of the key modules within ut-core that you can explore in more det
     * [[ut_kvp_profile: Key‐Value Pair Profile for Unit Testing](https://github.com/rdkcentral/ut-core/wiki/ut_kvp_profile:-Key%E2%80%90Value-Pair-Assertions-for-Unit-Testing)]
 * **FAQ:** Frequently Asked Questions
     * [Question and Answers](https://github.com/rdkcentral/ut-core/discussions/categories/q-a)
+
+The ut-core unit testing framework incorporates features from the `ut-control` module. You can find detailed information about `ut-control` on its wiki page: [ut-control](https://github.com/rdkcentral/ut-control/wiki)
 
 ### ut-control
 
