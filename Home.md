@@ -27,8 +27,9 @@ The ut-core unit testing framework incorporates features from the `ut-control` m
 
 Control features have moved to a separate repo [ut-control](https://github.com/rdkcentral/ut-control)
 
-* **ut_kvp:**  A flexible key-value pair framework for representing and managing data.
-    * [[ut_kvp: A Flexible Key-Value Pair Framework](https://github.com/rdkcentral/ut-control/wiki/ut_kvp:-A-Flexible-Key%E2%80%90Value-Pair-Framework)]
+- **ut_kvp**  - [[ut_kvp: A Flexible Key-Value Pair Framework](https://github.com/rdkcentral/ut-control/wiki/ut_kvp:-A-Flexible-Key%E2%80%90Value-Pair-Framework)]
+- **ut_control_plane** - [ut_control_plane: Overview (ut_control_plane.h)](https://github.com/rdkcentral/ut-control/wiki/ut_control_plane:-Overview-(ut_control_plane.h))
+- **ut_log.h** - [ut-log: Overview: UT-Log](https://github.com/rdkcentral/ut-control/wiki/ut%E2%80%90log:-Overview:-UT-Log-(ut_log.h))
 
 *(More subpages can be added here as you document additional ut-core modules)*
 
