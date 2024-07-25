@@ -91,7 +91,7 @@ if ( extendedEnumsSupported == false )
 }
 ```
 
-Refer to the documentation for more information [ut_kvp_profile: Key Value Pair Assertions for Unit Testing)](https://github.com/rdkcentral/ut-core/wiki/ut_kvp_profile:-Key%E2%80%90Value-Pair-Assertions-for-Unit-Testing)
+Refer to the documentation for more information [ut_kvp_profile: Key Value Pair Assertions for Unit Testing)](https://github.com/rdkcentral/ut-core/wiki/ut_kvp_profile:-Key%E2%80%90Value-Pair-Assertions-for-Unit-Testing
 
 ## Contributing
 
