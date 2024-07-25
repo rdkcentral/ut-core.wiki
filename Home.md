@@ -79,7 +79,7 @@ hdmicec:
 then in the testing code you would perform
 
 ```c
-bool extendedEnumsSupported = ut_kvp_getBoolField( ut_kvp_profile_getInstance(), ""hdmicec/config/extendedEnumsSupported" ); 
+bool extendedEnumsSupported = UT_KVP_PROFILE_GET_BOOL( "hdmicec/config/extendedEnumsSupported" ); 
 if ( extendedEnumsSupported == false )
 {
    /* Complete suite is disabled due to supportExtendedEnums == false */
@@ -90,6 +90,8 @@ if ( extendedEnumsSupported == false )
     UT_add_test(pSuite, "test extended uint32", test_uint32);
 }
 ```
+
+Refer to the documentation for more information [ut_kvp_profile: Key Value Pair Assertions for Unit Testing)](https://github.com/rdkcentral/ut-core/wiki/ut_kvp_profile:-Key%E2%80%90Value-Pair-Assertions-for-Unit-Testing)
 
 ## Contributing
 
