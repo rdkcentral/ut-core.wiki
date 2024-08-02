@@ -60,24 +60,48 @@ git push origin feature/gh123_add-logging-enhancements
 
 Create a pull request from your branch to the `develop` branch. It will be automatically assigned for review based on the `CODEOWNERS` file.
 
-## 8. **Merge the Pull Request**
+## 8. **Testing and Validation**
 
-Once approved, merge your branch using Git Flow:
+As part of the input and review requirements for the pull request, the engineer is responsible for:
+
+a. **Execute Testing Suites:** Run all applicable test suites provided by the interface. If necessary, upgrade test suites and documentation to support new use cases (following the standard process for upgrades).
+
+_Note: Interface upgrades are outside the scope of this task and require a separate architecture change request. Any module changes are dependent on the successful release of updated test suites._
+
+b. **Document & Attach Results:** Include comprehensive test results in the pull request, detailing any errors, warnings, or unexpected behavior encountered during testing.
+
+c. **Submit for Review (Upon Success):** Once all tests pass, submit the code for review via a pull request.
+
+## 9. **CODEOWNER Review and Approval**
+
+The pull request must be reviewed and explicitly approved by the designated `CODEOWNERS`. This review should include:
+
+*   Verification of test results.
+*   Assessment of code quality and adherence to standards.
+*   Discussion and resolution of any concerns or questions.
+
+Only after `CODEOWNERS` approval can the pull request proceed to the merge stage.
+
+## 10. **Merge the Pull Request**
+
+Once the code has been tested and approved by reviewers, the engineer is free to merge the branch using Git Flow:
 
 ```bash
 git flow feature finish gh123_add-logging-enhancements
 ```
 
-## 9. **Code Ownership and Releases**
+## 11. **Code Ownership and Releases**
 
 `CODEOWNERS` are responsible for reviewing and approving changes. They also manage the release and tagging of components according to the project’s schedule.
 
 ## Requirements for Contributions
 
 Please ensure your contributions meet the following:
+
 - **Adherence to Git Flow**
 - **Clear and Concise Commit Messages**
 - **Peer Review Approval**
 - **Open Discussions and Contributions**
+- **Thorough Testing and Validation** (including test results)
 
 By following these guidelines, you help maintain the quality and integrity of the project while fostering an inclusive and collaborative community environment. We look forward to your contributions, and thank you for being part of our community-driven project.
