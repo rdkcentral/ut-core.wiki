@@ -1,4 +1,4 @@
-Yes, here's a C macro that prints the function name, parameter names, and their corresponding values for debugging purposes. 
+C macro that prints the function name, parameter names, and their corresponding values for debugging purposes. 
 
 It uses the `__func__` identifier to get the function name and variadic macros to handle a variable number of parameters.
 
