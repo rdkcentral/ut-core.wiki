@@ -1,3 +1,42 @@
+# Black-box vs White-box
+
+Black-box testing and white-box testing are two fundamental approaches to software testing. They differ primarily in their focus and the level of access to the internal workings of the system under test. Here's a breakdown of their key differences:
+
+**Black-box Testing**
+
+* **Focus:** Functionality and external behaviour of the software.
+* **Internal knowledge:** Testers do not need knowledge of the internal code, structure, or implementation details.
+* **Techniques:**  Equivalence partitioning, boundary value analysis, decision table testing, state transition testing, use case testing.
+* **Advantages:**
+    * Simulates user perspective.
+    * Unbiased testing, as testers are not influenced by the code.
+    * Can be conducted by a separate testing team.
+* **Disadvantages:** 
+    * Potential for redundant testing.
+    * May miss certain code paths or logic errors.
+    * Difficult to design test cases without understanding the internal workings.
+
+**White-box Testing**
+
+* **Focus:** Internal structure, code, and logic of the software.
+* **Internal knowledge:** Testers require detailed knowledge of the code base.
+* **Techniques:** Statement coverage, branch coverage, path coverage, condition coverage, mutation testing.
+* **Advantages:**
+    * Thorough testing of all code paths and logic.
+    * Helps identify hidden errors and vulnerabilities.
+    * Can be performed early in the development cycle.
+* **Disadvantages:** 
+    * Requires programming skills and knowledge.
+    * Can be time-consuming and complex.
+    * May not identify issues related to user experience or usability.
+
+**In essence:**
+
+* **Black-box testing** treats the software as a "black box," focusing on what it does rather than how it does it.
+* **White-box testing** opens the "black box," allowing testers to examine the internal workings and ensure that the code functions as intended.
+
+# Black Box Testing Code Coverage
+
 In black-box testing, you don't have access to the internal code, so achieving complete code path coverage is **not possible**. 
 
 Here's why:
