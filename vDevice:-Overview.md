@@ -11,8 +11,12 @@ Designed to be modular and flexible, allowing for the testing and development of
     *   Handles the control plane socket, routing control messages to appropriate **vComponent** instances.
 *   **vComponent:**
     *   Represents a specific HAL / Operational module within the software stack.
-    *   Receives and processes control plane messages relevant to its specific domain.
+    *   Receives and processes control plane messages and will extract information relevant to its specific domain.
     *   Can optionally run in standalone mode with their own control plane sockets.
+*   **Control Plane:**
+    *   Provides a WebSocket interface for sending control messages to alter the behaviour of internal components.
+    *   Allows external users or systems to control, configure, or trigger actions in vComponents.
+    *   Supports communication across multiple modules using YAML-based messages, enabling flexible and scalable control.
 
 **Architecture:**
 
@@ -25,7 +29,7 @@ Designed to be modular and flexible, allowing for the testing and development of
 1.  **Initialization:** **vDevice Controller** starts up and loads configuration.
 2.  **Component Registration:** Initialization and exit functions of each **vComponent** instance are registered with the **vDevice Controller.**
 3.  **Control Plane Activation:** **vDevice Controller** initiates the control plane socket.
-4.  **Component Startup:** **vDevice Controller** triggers the initialisation (`init()` function) of all registered **vComponent** instances based on the provided platform profile.
+4.  **Component Startup:** **vDevice Controller** triggers the initialization (`init()` function) of all registered **vComponent** instances based on the provided platform profile.
 
 **Considerations:**
 
