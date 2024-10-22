@@ -2,6 +2,8 @@
 
 This manual guides you through the process of using the RDK Docker Toolchain to build projects targeted for ARM architecture, using Docker.
 
+_**Note: At the time of writing this has yet to be published opensource, but will be soon**_
+
 To start the Docker container and open a bash shell within it, use the following command:
 
 ```bash
