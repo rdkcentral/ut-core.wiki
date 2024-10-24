@@ -1,4 +1,29 @@
+# UT-Core Framework
+
 **ut-core** is a modular unit testing framework designed to streamline and simplify the process of developing and executing tests within the RDK Central ecosystem. It provides a collection of tools, utilities, and conventions to help you build robust and reliable tests for your software components.
+
+## Objectives for the framework
+
+Testing suites serve as engineering tools that scrutinise individual components, groups or layers of components. Such tests ascertain quality by running multiple rounds on locally revised code before its final commit. 
+
+### Primary Objectives:
+
+- **Pre-commit**: Validation of local changes, build and execute the relevant testing suite for the desired component group or layer 
+- **Debugging**: Tests must enable debugging for better variable examination and solitary step execution.
+- **Sharing**: Enable sharing and execution of tests by third-party vendors, ensuring completion before their delivery.
+- **Independence**: Permit deployment and execution on vendor boards and prototype hardware.
+
+### Secondary Objectives
+
+To test the exposed low-level interfaces of components or groups of components
+- **Initial Development**: Develop & perform testing of the component during its initial development.
+- **Change Management**: Allow engineers to validate code changes on the components.
+- **Validation**: To test and validate interface upgrades which will cause upgrades to the testing suites, and documentation. 
+- **Isolated**: Isolated components must run in clean environments and with minimised influences on the system.
+- **Leverage**: Leverage the low-level tests to build more complex requirements.
+- **Repeatable**: Provide a repeatable engineering environment for low-level control via a high-level language
+
+**High-level Host Framework Compatible:** [ut-raft](https://github.com/rdkcentral/ut_raft/wiki) can be used to provide pre-requisites, interpret logs, perform analysis of data, draw graphs, formulate, conclusions, trends and results these will adapt based on findings and engineering analysis and requirements. 
 
 ## Key Features
 
