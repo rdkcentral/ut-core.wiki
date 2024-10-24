@@ -4,11 +4,13 @@
 
 * **Modular Design:** ut-core is built with a modular architecture, allowing you to select and use the components that best suit your specific testing needs.
 * **Flexible Test Definition:** Define test cases and configurations using human-readable formats like YAML or JSON, making it easy to create and manage your tests.
-* **Data-Driven Testing:** Parameterize your tests with input data to cover a wide range of scenarios and edge cases.
+* **Data-Driven Testing:** Drive your tests with `yaml/json` input data to cover a wide range of scenarios and edge cases.
 * **Rich Assertion Library:**  Validate your test results using a comprehensive set of built-in assertions or create your own custom assertions.
 * **Test Reporting:** Generate detailed test reports to easily identify and diagnose issues.
-* **Integration with CI/CD:** Seamlessly integrate ut-core into your continuous integration and continuous delivery pipelines for automated testing.
-* **Extensibility:** Extend ut-core's functionality by developing custom modules or plugins.
+* **Integration with CI/CD:** Seamlessly integrate `ut-core` into your continuous integration and continuous delivery pipelines for automated testing.
+* **Extensibility:** Extend `ut-core's` functionality by developing custom modules or plugins.
+* **Variants:** Supports both C and C++ (as a direct swap for GTEST)
+* **Black Box Testing:** Primary designed as a blackbox testing framework [Black-Box vs White-Box](https://github.com/rdkcentral/ut-core/wiki/FAQ:-Black%E2%80%90Box-Testing-and-Code-Coverage-Metrics)
 
 ## Documentation
 
