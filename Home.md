@@ -23,7 +23,7 @@ To test the exposed low-level interfaces of components or groups of components
 - **Leverage**: Leverage the low-level tests to build more complex requirements.
 - **Repeatable**: Provide a repeatable engineering environment for low-level control via a high-level language
 
-**High-level Host Framework Compatible:** [ut-raft](https://github.com/rdkcentral/ut_raft/wiki) can be used to provide pre-requisites, interpret logs, perform analysis of data, draw graphs, formulate, conclusions, trends and results these will adapt based on findings and engineering analysis and requirements. 
+**High-level Host Framework Compatible:** [ut-raft](https://github.com/rdkcentral/ut-raft/wiki) can be used to provide pre-requisites, interpret logs, perform analysis of data, draw graphs, formulate, conclusions, trends and results these will adapt based on findings and engineering analysis and requirements. 
 
 ## Key Features
 
