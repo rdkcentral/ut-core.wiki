@@ -58,9 +58,6 @@ Control features have moved to a separate repo [ut-control](https://github.com/r
 - **ut_control_plane** - [ut_control_plane: Overview (ut_control_plane.h)](https://github.com/rdkcentral/ut-control/wiki/ut_control_plane:-Overview-(ut_control_plane.h))
 - **ut_log.h** - [ut-log: Overview: UT-Log](https://github.com/rdkcentral/ut-control/wiki/ut%E2%80%90log:-Overview:-UT-Log-(ut_log.h))
 
-*(More subpages can be added here as you document additional ut-core modules)*
-
-
 ## Getting Started
 
 1. **Installation:** Follow the installation instructions in the ut-core repository to set up the framework in your development environment.
