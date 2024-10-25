@@ -4,7 +4,7 @@
 
 ## Objectives for the framework
 
-Testing suites serve as engineering tools that scrutinise individual components, groups or layers of components. Such tests ascertain quality by running multiple rounds on locally revised code before its final commit. 
+Testing suites serve as engineering tools that scrutinise individual components, groups or layers of components during the development and debugging process. Such tests ascertain quality by running multiple rounds on locally revised code before its final commit. 
 
 ### Primary Objectives:
 
