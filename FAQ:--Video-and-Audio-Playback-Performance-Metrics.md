@@ -32,7 +32,7 @@ This document provides a standardized set of metrics for monitoring and evaluati
    - **Definition**: Count of frames discarded because their PTS was behind the system’s presentation clock (STC).
    - **Use**: Indicates frame drops, often caused by performance lags, impacting playback smoothness.
 
-### 7. **Number of Under-runs (Video)**
+### 7. **Number of Underruns (Video)**
    - **Definition**: Count of times the video pipeline was empty, meaning the display frame queue size was one frame or lower.
    - **Use**: Tracks pipeline starvation, where playback cannot keep up with display demands, causing playback interruptions.
 
@@ -46,7 +46,7 @@ During playback, the following metric behaviors are expected:
   
 - **Frame Rate Conversions**: Frame rate conversions should match the ratio expected based on the encoded vs. display frame rates.
   
-- **Repeated, Dropped Frames, and Under-runs**: These values should remain at zero for optimal playback. Non-zero values highlight issues like timing (repeated frames), performance (dropped frames), or pipeline delays (under-runs).
+- **Repeated, Dropped Frames, and Underruns**: These values should remain at zero for optimal playback. Non-zero values highlight issues like timing (repeated frames), performance (dropped frames), or pipeline delays (underruns).
 
 ## Core Metrics for Audio Playback
 
@@ -58,14 +58,22 @@ For audio playback, where the stream is audio-only or audio is being decoded alo
 
 ### 2. **Audio Overruns**
    - **Definition**: The count of instances where the audio buffer exceeded its maximum capacity, typically causing delays or blocking further processing until the buffer is cleared.
-   - **Use**: Reveals audio buffer overflows, potentially indicating a blockage or back-pressure within the pipeline. This may occur if the buffer fills up faster than it can be processed, leading to stalled playback or delayed audio.
+   - **Use**: Reveals audio buffer overflows, potentially indicating a blockage or backpressure within the pipeline. This may occur if the buffer fills up faster than it can be processed, leading to stalled playback or delayed audio.
 
 ### Expected Metric Behavior for Audio Playback
 
-- **Under-runs**: Should ideally be zero. Frequent under-runs indicate that the audio decoding process cannot supply data quickly enough, resulting in gaps or interruptions.
+- **Free-Running Audio**: Typically, in non-broadcast environments, audio is expected to be the master clock and run freely, without frame drops or repeats. Video playback adjusts to remain in sync with the audio, ideally by adjusting the display clock to align with the audio playback.
   
-- **Overruns**: Should also be zero or minimal. Overruns suggest that the buffer management is ineffective, possibly due to a backlog in audio processing or timing issues.
+- **Underruns and Overruns**: For audio playback, underruns and overruns should ideally be zero. Frequent underruns indicate that the audio decoding process cannot supply data quickly enough, resulting in gaps or interruptions. Overruns suggest buffer management issues, possibly due to a backlog in audio processing or timing delays.
+
+## Regression Testing for Playback Verification
+
+When using these metrics to validate playback performance and check for regressions, a set of standardized test streams should be used. For each test stream, baseline metrics (expected values for VSyncs, displayed frames, FRC, underruns, overruns, etc.) should be predefined. The measured values during playback can then be compared against these baselines to determine if the build passes or fails the playback test.
+
+By establishing known output values for these metrics, you can:
+- Quickly identify deviations from expected behavior, which may indicate performance or synchronization regressions.
+- Verify that the latest build maintains playback quality and stability across video and audio metrics.
 
 ## Additional Considerations for Implementation
 
-The initial design for these generic hardware abstraction layer (HAL) metrics collection is intended to provide a unified approach for gathering video and audio playback performance metrics across all platforms. This implementation will ensure standardized collection across hardware could enhance cross-platform testing and optimization.
+The initial design for these generic hardware abstraction layer (HAL) metrics collection is intended to provide a unified approach for gathering video and audio playback performance metrics across platforms ensuring standardized collection across hardware could enhance cross-platform testing and optimization.
