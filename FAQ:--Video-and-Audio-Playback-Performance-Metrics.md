@@ -77,3 +77,5 @@ By establishing known output values for these metrics, you can:
 ## Additional Considerations for Implementation
 
 The initial design for these generic hardware abstraction layer (HAL) metrics collection is intended to provide a unified approach for gathering video and audio playback performance metrics across platforms ensuring standardized collection across hardware could enhance cross-platform testing and optimization.
+
+Author: S.Webster
