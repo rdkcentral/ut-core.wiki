@@ -1,8 +1,20 @@
-### Instructions: Running the Framework Script
+### Instructions: Running the Framework Generation Script
 
 #### Overview
 
 These instructions guide engineering teams on using the `autogenerate.sh` script to automatically generate Level 1 (L1) and Level 2 (L2) testing suite frameworks.
+
+---
+
+#### Purpose of the Autogen Script
+
+The primary purpose of the `autogenerate.sh` script is to streamline the initial setup and integration of unit tests for API definitions, allowing engineers to quickly build a complete and fully integrated testing framework with the `ut-core` testing structure. The script takes input header files and generates all necessary components to create a Linux-compatible, buildable test suite, including:
+
+- **Directory Structure**: Automatically creates subdirectories and organizes files as required by the `ut-core` framework for a seamless integration.
+- **Stub Generation**: Generates all necessary stubs for functions referenced in the headers, allowing immediate compilation and functionality within the test suite.
+- **Usable Testing Suite**: Provides engineers with a ready-to-use test framework that can be customized and expanded to meet specific testing requirements.
+
+This tool accelerates the creation of a complete testing framework from scratch, enabling engineers to go from 0% to a fully functional, buildable test suite. Engineers can then fill out this framework to test individual functions or groups of functions according to their testing needs.
 
 ---
 
@@ -35,7 +47,7 @@ export AGT_DEBUG=1
 
 #### Use Cases Supported by autogenerate.sh
 
-The `autogenerate.sh` script is designed to support various use cases in generating test frameworks, including options for user-provided repository URLs, paths, and flexible header file locations.
+The `autogenerate.sh` script supports various use cases for generating test frameworks, providing flexibility for repository URLs, user-specified directories, and custom header file locations.
 
 1. **API Definition Repository URL**  
    The API definition URL can be any accessible Git repository URL. Example commands:
@@ -107,4 +119,3 @@ The `autogenerate.sh` script is designed to support various use cases in generat
 | **Tests**      | L1 and L2 tests generated for header files in the API Definition                     | `[ut-core-dir]/workspace/[API-definitions-dir]/ut/src` |
 | **L1 Tests**   | Functional tests for each function in header files                                   | `[ut-core-dir]/workspace/[API-definitions-dir]/ut/src/test_L1_*` |
 | **L2 Tests**   | Operational tests for module functionality                                           | `[ut-core-dir]/workspace/[API-definitions-dir]/ut/src/test_L2_*` |
-
