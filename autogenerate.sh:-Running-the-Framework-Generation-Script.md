@@ -32,9 +32,9 @@ To run the autogen script, use:
 
 | Argument           | Optional? | Description                                               | Examples                                              |
 |--------------------|-----------|-----------------------------------------------------------|-------------------------------------------------------|
-| `api-def-repo-url` | Yes       | URL of the API definitions repo to be cloned              | `git@github.com:rdkcentral/hal-deepsleepmanager.git`  |
+| `api-def-repo-url` | No       | URL of the API definitions repo to be cloned or the directory path to be copied             | `git@github.com:rdkcentral/hal-deepsleepmanager.git` or `/home/user/workspace/RdkWanManager` |
 | `-clean` or `-c`   | Yes       | Deletes the workspace directory (including cloned repos)  | `-clean`, `-c`                                        |
-| `-branch` or `-b`  | Yes       | Checks out a specific branch in the API definitions repo  | `-branch hal-review`, `-b main`                       |
+| `-branch` or `-b`  | Yes       | Checks out a specific branch in the API definitions repo, applicable only with urls  | `-branch hal-review`, `-b main`                       |
 | `-help` or `-h`    | Yes       | Shows usage information for the script                    | `-help`, `-h`                                         |
 
 **Note**: To include debug statements, set the environment variable `AGT_DEBUG` before running the script:
@@ -54,7 +54,7 @@ The `autogenerate.sh` script supports various use cases for generating test fram
    ```bash
    ./autogenerate.sh git@github.com:rdkcentral/rdk-halif-device_settings.git
    ./autogenerate.sh https://github.com/rdkcentral/RdkWanManager.git
-   ./autogenerate.sh /home/jpn323/workspace/RdkWanManager
+   ./autogenerate.sh /home/user/workspace/RdkWanManager
    ```
 
 2. **Unit Test Directory**  
@@ -68,7 +68,7 @@ The `autogenerate.sh` script supports various use cases for generating test fram
    Please input the URL (or leave blank to skip): https://github.com/comcast-sky/skysr213-platform-hal.git
 
    # Absolute path input example
-   Please input the directory (absolute) path (or leave blank to skip):    /home/jpn323/workspace/RdkWanManager
+   Please input the directory (absolute) path (or leave blank to skip):    /home/user/workspace/RdkWanManager
    ```
 
 3. **Header File Location**  
