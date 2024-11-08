@@ -50,11 +50,11 @@ export AGT_DEBUG=1
 The `autogenerate.sh` script supports various use cases for generating test frameworks, providing flexibility for repository URLs, user-specified directories, and custom header file locations.
 
 1. **API Definition Repository URL**  
-   The API definition URL can be any accessible Git repository URL. Example commands:
+   The API definition URL can be any accessible Git repository URL or directory path. Example commands:
    ```bash
    ./autogenerate.sh git@github.com:rdkcentral/rdk-halif-device_settings.git
-   ./autogenerate.sh https://github.com/comcast-sky/xfw-xsign
-   ./autogenerate.sh https://github.com/comcast-sky/skysr213-platform-hal.git
+   ./autogenerate.sh https://github.com/rdkcentral/RdkWanManager.git
+   ./autogenerate.sh /home/jpn323/workspace/RdkWanManager
    ```
 
 2. **Unit Test Directory**  
@@ -68,11 +68,11 @@ The `autogenerate.sh` script supports various use cases for generating test fram
    Please input the URL (or leave blank to skip): https://github.com/comcast-sky/skysr213-platform-hal.git
 
    # Absolute path input example
-   Please input the directory (absolute) path (or leave blank to skip): /home/jpn323/workspace/ut-core-28Oct/scripts/skysr213-platform-hal
+   Please input the directory (absolute) path (or leave blank to skip):    /home/jpn323/workspace/RdkWanManager
    ```
 
 3. **Header File Location**  
-   The script can generate tests for header files located within the `include` folder or any other location within the API Definition directory cloned by the script.
+   The script can generate tests for header files located within the `include` folder or any other location within the API Definition directory cloned or copied by the script.
 
 ---
 
