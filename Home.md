@@ -41,6 +41,8 @@ To test the exposed low-level interfaces of components or groups of components
 
 Here are some of the key modules within ut-core that you can explore in more detail:
 
+* **Build System Integration:** Useful to understand the overall concepts
+    * [Core: Concept Overview: Core-and-Engineering-Suites-Integration](https://github.com/rdkcentral/ut-core/wiki/UT%E2%80%90Core:-Concept-Overview:-UT%E2%80%90Core-and-Engineering-Suites-Integration)
 * **Standards:** Useful reading on coding standards used
     * [Standards-&-Development-Process-Flow](https://github.com/rdkcentral/ut-core/wiki/1.-Standards-&-Development-Process-Flow)
 * **ut_kvp_profile:** A flexible profile extension to check kvp values
