@@ -6,9 +6,9 @@ UT-Core and UT-Control components are versioned using static releases and tags. 
 
 UT-Core dynamically clones and builds its dependencies based on the latest specifications. This process supports ongoing improvements, such as feature additions, while providing flexibility to meet the specific needs of each release. This approach allows UT-Core to remain responsive to evolving requirements without manual updates or dependency conflicts.
 
-## Engineering Suites and Yocto Builds
+## Engineering Suites and Build Systems
 
-The engineering suites are designed to operate independently from Yocto builds, which are typically used in scenarios like RDK-E (Reference Design Kit - Embedded). By keeping engineering suites separate from Yocto, pre-commit testing can occur independently, enabling engineers to verify code locally in a controlled environment before it reaches a repository. This approach also allows vendors to test their Hardware Abstraction Layer (HAL) components on development boards of their choosing, without dependence on specific hardware or Yocto.
+The engineering suites are designed to operate independently of framework build systems (e.g. Yocto, Buildroot). By keeping engineering suites separate, pre-commit testing can occur independently, enabling engineers to verify code locally in a controlled environment before it reaches a repository. This approach also allows vendors to test their components on development boards of their choosing, without dependence on specific hardware or build framework.
 
 ## Testing Workflow and Pre-commit Verification
 
@@ -22,7 +22,7 @@ Managing different versions of vendor code across platforms can introduce comple
 
 ## Future Distribution as Installable Binaries
 
-Looking forward, the engineering suites will be delivered as binaries, enabling installation via package managers such as `opkg`. This approach will allow teams to easily install specific versions of testing suites to match the version of each HAL component, reducing manual dependency management and ensuring compatibility. 
+Looking forward, the engineering suites are expected to be delivered as binaries, enabling installation via package managers such as `opkg`. This approach will allow teams to easily install specific versions of testing suites to match the version of each component, reducing manual dependency management and ensuring compatibility. 
 
 ## Component Version Control and Build Automation
 
