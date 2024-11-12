@@ -26,6 +26,8 @@ Create a new feature branch from the 'develop' branch for both new features and 
 git flow feature start gh123_add-logging-enhancements
 ```
 
+**GUI from github.com/rdkcentral:** It's possible to create the branch from the GUI also.
+
 **Compliance Notice:** All contributors must strictly follow our Git branching guidelines. Every branch must be accurately named using the corresponding issue ID from our issue tracker, ensuring traceability and upholding automated workflow integrity. Incorrectly named or untraceable branches will fall under a retention policy, allowing for correction within 30 days before removal. This policy is crucial for maintaining the clarity and reliability of our project management processes.
 
 ## 4. **Implement Changes**
@@ -68,7 +70,7 @@ a. **Execute Testing Suites:** Run all applicable test suites provided by the in
 
 _Note: Interface upgrades are outside the scope of this task and require a separate architecture change request. Any module changes are dependent on the successful release of updated test suites._
 
-b. **Document & Attach Results:** Include comprehensive test results in the pull request, detailing any errors, warnings, or unexpected behavior encountered during testing.
+b. **Document & Attach Results:** Include comprehensive test results in the pull request, detailing any errors, warnings, or unexpected behaviour encountered during testing.
 
 c. **Submit for Review (Upon Success):** Once all tests pass, submit the code for review via a pull request.
 
