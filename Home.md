@@ -23,32 +23,33 @@ To test the exposed low-level interfaces of components or groups of components
 - **Leverage**: Leverage the low-level tests to build more complex requirements.
 - **Repeatable**: Provide a repeatable engineering environment for low-level control via a high-level language
 
-**High-level Host Framework Compatible:** [ut-raft](https://github.com/rdkcentral/ut-raft/wiki) can be used to provide pre-requisites, interpret logs, perform analysis of data, draw graphs, formulate, conclusions, trends and results these will adapt based on findings and engineering analysis and requirements. 
+**High-level Host Framework Compatible:** [ut-raft](https://github.com/rdkcentral/ut-raft/wiki) can be used to provide prerequisites, interpret logs, perform analysis of data, draw graphs, formulate, conclusions, trends and results these will adapt based on findings and engineering analysis and requirements. 
 
 ## Key Features
 
 * **Modular Design:** ut-core is built with a modular architecture, allowing you to select and use the components that best suit your specific testing needs.
 * **Flexible Test Definition:** Define test cases and configurations using human-readable formats like YAML or JSON, making it easy to create and manage your tests.
 * **Data-Driven Testing:** Drive your tests with `yaml/json` input data to cover a wide range of scenarios and edge cases.
-* **Rich Assertion Library:**  Validate your test results using a comprehensive set of built-in assertions or create your own custom assertions.
+* **Rich Assertion Library:**  Validate your test results using a comprehensive set of built-in assertions, or create your own custom assertions.
 * **Test Reporting:** Generate detailed test reports to easily identify and diagnose issues.
 * **Integration with CI/CD:** Seamlessly integrate `ut-core` into your continuous integration and continuous delivery pipelines for automated testing.
 * **Extensibility:** Extend `ut-core's` functionality by developing custom modules or plugins.
 * **Variants:** Supports both C and C++ (as a direct swap for GTEST)
-* **Black Box Testing:** Primary designed as a blackbox testing framework [Black-Box vs White-Box](https://github.com/rdkcentral/ut-core/wiki/FAQ:-Black%E2%80%90Box-Testing-and-Code-Coverage-Metrics)
+* **Black Box Testing:** Primary designed as a black box testing framework [Black-Box vs White-Box](https://github.com/rdkcentral/ut-core/wiki/FAQ:-Black%E2%80%90Box-Testing-and-Code-Coverage-Metrics)
 
 ## Documentation
 
 Here are some of the key modules within ut-core that you can explore in more detail:
 
-* **Build System Integration:** Useful to understand the overall concepts
-    * [Core: Concept Overview: Core-and-Engineering-Suites-Integration](https://github.com/rdkcentral/ut-core/wiki/UT%E2%80%90Core:-Concept-Overview:-UT%E2%80%90Core-and-Engineering-Suites-Integration)
-* **Standards:** Useful reading on coding standards used
-    * [Standards-&-Development-Process-Flow](https://github.com/rdkcentral/ut-core/wiki/1.-Standards-&-Development-Process-Flow)
-* **ut_kvp_profile:** A flexible profile extension to check kvp values
-    * [[ut_kvp_profile: Key‐Value Pair Profile for Unit Testing](https://github.com/rdkcentral/ut-core/wiki/ut_kvp_profile:-Key%E2%80%90Value-Pair-Assertions-for-Unit-Testing)]
-* **FAQ:** Frequently Asked Questions
-    * [Question and Answers](https://github.com/rdkcentral/ut-core/discussions/categories/q-a)
+- **Build System Integration:** Useful to understand the overall concepts
+  - [Core: Concept Overview: Core and Engineering Suites Integration](https://github.com/rdkcentral/ut-core/wiki/UT%E2%80%90Core:-Concept-Overview:-UT%E2%80%90Core-and-Engineering-Suites-Integration)
+  - [Core: How to Build and Run a HAL Testing Suite](https://github.com/rdkcentral/ut-core/wiki/UT%E2%80%90Core:-How-to-Build-and-Run-a-HAL-Testing-Suite) 
+- **Standards:** Useful reading on coding standards used
+  - [Standards & Development Process Flow](https://github.com/rdkcentral/ut-core/wiki/1.-Standards-&-Development-Process-Flow)
+- **ut_kvp_profile:** A flexible profile extension to check kvp values
+  - [[ut_kvp_profile: Key‐Value Pair Profile for Unit Testing](https://github.com/rdkcentral/ut-core/wiki/ut_kvp_profile:-Key%E2%80%90Value-Pair-Assertions-for-Unit-Testing)]
+- **FAQ:** Frequently Asked Questions
+  - [Question and Answers](https://github.com/rdkcentral/ut-core/discussions/categories/q-a)
 
 The ut-core unit testing framework incorporates features from the `ut-control` module. You can find detailed information about `ut-control` on its wiki page: [ut-control](https://github.com/rdkcentral/ut-control/wiki)
 
@@ -66,7 +67,7 @@ Control features have moved to a separate repo [ut-control](https://github.com/r
 2. **Explore the Modules:** Familiarize yourself with the different modules available in ut-core, each catering to specific testing needs.
 3. **Define Your Tests:**  Use YAML or JSON to create test case definitions, input data, and expected results.
 4. **Execute Your Tests:** Run your tests using the ut-core test runner.
-5. **Analyze Results:**  Review test reports to identify any failures or issues.
+5. **Analyse Results:**  Review test reports to identify any failures or issues.
 
 ## Running Tests
 
