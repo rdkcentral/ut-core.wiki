@@ -122,11 +122,16 @@ echo $CC
 
 The tool-chain and common environment can be launched by the following `sc` commands see :- [FAQ:-RDK-Docker-Toolchain](https://github.com/rdkcentral/ut-core/wiki/FAQ:-RDK-Docker-Toolchain)
 
-`sc docker rdk-dunfell /bin/bash
+```bash
+sc docker rdk-dunfell /bin/bash
 . /opt/toolchains/rdk-glibc-x86_64-arm-toolchain/environment-setup-armv7at2hf-neon-oe-linux-gnueabi
-`
+```
 
-`sc docker list` will list out the environments available.
+```bash
+sc docker list
+```
+
+will list out the environments available (from outside the docker).
 
 ## 8. Testing Environment and Making the Code
 
