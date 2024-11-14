@@ -74,6 +74,8 @@ git clone git@github.com:rdkcentral/ut-core
 - [https://github.com/rdkcentral/ut-core/blob/master/README.md](https://github.com/rdkcentral/ut-core/blob/master/README.md)
 - [https://github.com/rdkcentral/ut-core/blob/master/docs/pages/hal_unit_testing_requirements.md](https://github.com/rdkcentral/ut-core/blob/master/docs/pages/hal_unit_testing_requirements.md)
 
+**Note: C++ Support is available after Version 4.0.0**
+
 The `ut-core` directory structure is as follows:
 
 ```bash
@@ -186,6 +188,8 @@ Execute the `hal_test` application:
 ```
 
 **15. Modes of Operation**
+
+The following flags will only work in C Mode
 
 *   Console Mode (`-c`): Opens an interactive console.
 *   Automated Mode (`-a`): Outputs results in xUnit format as an XML file.
