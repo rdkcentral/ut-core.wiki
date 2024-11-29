@@ -23,7 +23,7 @@ Create a new feature branch from the 'develop' branch for both new features and 
 **Example of creating a feature branch:**
 
 ```bash
-git flow feature start gh123_add-logging-enhancements
+git flow feature start 123_add-logging-enhancements
 ```
 
 **GUI from github.com/rdkcentral:** It's possible to create the branch from the GUI also.
@@ -55,7 +55,7 @@ For more detailed information on the 50/72 Rule: follow this [link](https://gith
 Push your changes to the repository:
 
 ```bash
-git push origin feature/gh123_add-logging-enhancements
+git push origin feature/123_add-logging-enhancements
 ```
 
 ## 7. **Open a Pull Request**
