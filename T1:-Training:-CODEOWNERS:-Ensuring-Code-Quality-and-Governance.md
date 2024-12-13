@@ -1,7 +1,5 @@
 # **CODEOWNERS Training: Ensuring Code Quality and Governance**
 
----
-
 ## **1. Introduction**
 
 - **Objective of the Training**
@@ -21,7 +19,7 @@
    - Enforce meaningful naming conventions, modular design, and reusable code.
    - Promote thorough testing and debugging.
 
-   🔗 [[Read More](https://github.com/rdkcentral/ut-core/wiki/1.-Standards-&-Development-Process-Flow#11-standards-principles-from-code-complete)](https://github.com/rdkcentral/ut-core/wiki/1.-Standards-&-Development-Process-Flow#11-standards-principles-from-code-complete)
+   🔗 [Read More](https://github.com/rdkcentral/ut-core/wiki/1.-Standards-&-Development-Process-Flow#11-standards-principles-from-code-complete)
 
 2. **Issue Description Guidelines**
    - Ensure issues are clearly described with:
@@ -29,13 +27,13 @@
      - Steps to reproduce and expected outcomes.
      - Labels, assignees, and related milestones.
 
-   🔗 [[Read More](https://github.com/rdkcentral/ut-core/wiki/1.-Standards-&-Development-Process-Flow#12-standards-issue-description-guideline)](https://github.com/rdkcentral/ut-core/wiki/1.-Standards-&-Development-Process-Flow#12-standards-issue-description-guideline)
+   🔗 [Read More](https://github.com/rdkcentral/ut-core/wiki/1.-Standards-&-Development-Process-Flow#12-standards-issue-description-guideline)
 
 3. **Milestone Description Guidelines**
    - Define SMART (Specific, Measurable, Achievable, Relevant, Time-bound) milestones.
    - Outline scope and objectives clearly to align with project goals.
 
-   🔗 [[Read More](https://github.com/rdkcentral/ut-core/wiki/1.-Standards-&-Development-Process-Flow#13-standards-milestone-description-guideline)](https://github.com/rdkcentral/ut-core/wiki/1.-Standards-&-Development-Process-Flow#13-standards-milestone-description-guideline)
+   🔗 [Read More](https://github.com/rdkcentral/ut-core/wiki/1.-Standards-&-Development-Process-Flow#13-standards-milestone-description-guideline)
 
 4. **Commit Messages: The 50-72 Rule**
    - Use concise, clear subject lines (50 characters).
@@ -43,7 +41,7 @@
    - Separate subject and body with a blank line.
    - Use the imperative mood (e.g., "Fix bug" instead of "Fixed bug").
 
-   🔗 [[Read More](https://github.com/rdkcentral/ut-core/wiki/1.-Standards-&-Development-Process-Flow#14-standards-commit-message-the-50-72-rule-a-simple-guide)](https://github.com/rdkcentral/ut-core/wiki/1.-Standards-&-Development-Process-Flow#14-standards-commit-message-the-50-72-rule-a-simple-guide)
+   🔗 [Read More](https://github.com/rdkcentral/ut-core/wiki/1.-Standards-&-Development-Process-Flow#14-standards-commit-message-the-50-72-rule-a-simple-guide)
 
 5. **Semantic Versioning and Testing Suite Alignment**
    - Follow the `MAJOR.MINOR.PATCH` format:
@@ -52,7 +50,7 @@
      - **PATCH**: Backward-compatible bug fixes.
    - Ensure alignment between version updates and test suites.
 
-   🔗 [[Read More](https://github.com/rdkcentral/ut-core/wiki/1.-Standards-&-Development-Process-Flow#15-standards-semantic-versioning-and-testing-suite-alignment)](https://github.com/rdkcentral/ut-core/wiki/1.-Standards-&-Development-Process-Flow#15-standards-semantic-versioning-and-testing-suite-alignment)
+   🔗 [[Read More](https://github.com/rdkcentral/ut-core/wiki/1.-Standards-&-Development-Process-Flow#15-standards-semantic-versioning-and-testing-suite-alignment)
 
 ## **3. CODEOWNERS Responsibilities**
 
@@ -123,5 +121,5 @@ Use this checklist to enforce standards and ensure consistency during PR reviews
   - Consistent application of standards improves project quality and team collaboration.
 
 - **Resources for Continuous Learning**
-  - [[RDK Central Coding Standards](https://github.com/rdkcentral/ut-core/wiki/1.-Standards-&-Development-Process-Flow#11-coding-standards-useful-reading-on-coding-standards)](https://github.com/rdkcentral/ut-core/wiki/1.-Standards-&-Development-Process-Flow#11-coding-standards-useful-reading-on-coding-standards)
-  - [[Code Complete (Summary)](https://github.com/rdkcentral/ut-core/wiki/1.-Standards-&-Development-Process-Flow#11-standards-principles-from-code-complete)](https://github.com/rdkcentral/ut-core/wiki/1.-Standards-&-Development-Process-Flow#11-standards-principles-from-code-complete)
+  - [RDK Central Coding Standards](https://github.com/rdkcentral/ut-core/wiki/1.-Standards-&-Development-Process-Flow#11-coding-standards-useful-reading-on-coding-standards)
+  - [Code Complete (Summary)](https://github.com/rdkcentral/ut-core/wiki/1.-Standards-&-Development-Process-Flow#11-standards-principles-from-code-complete)
