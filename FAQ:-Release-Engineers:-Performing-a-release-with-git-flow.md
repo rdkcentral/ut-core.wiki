@@ -67,3 +67,5 @@ git push # pushes main
 * **Support Branches:** Use `git flow support` to maintain older releases.
 
 By following this approach, you can streamline your release process, ensure consistent versioning, and maintain a clean Git history.
+
+Refer also to [FAQ: Git-Flow: Developers Branching Model](https://github.com/rdkcentral/ut-core/wiki/FAQ:-Git%E2%80%90Flow:-Developers-Branching-Model)
