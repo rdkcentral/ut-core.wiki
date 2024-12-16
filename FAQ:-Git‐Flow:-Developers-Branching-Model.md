@@ -119,3 +119,5 @@ Please ensure your contributions meet the following:
 - **Thorough Testing and Validation** (including test results)
 
 By following these guidelines, you help maintain the quality and integrity of the project while fostering an inclusive and collaborative community environment. We look forward to your contributions, and thank you for being part of our community-driven project.
+
+Refer also to [FAQ: Release Engineers: Performing a release with git-flow](https://github.com/rdkcentral/ut-core/wiki/FAQ:-Release-Engineers:-Performing-a-release-with-git-flow)
