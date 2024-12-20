@@ -36,6 +36,7 @@ To test the exposed low-level interfaces of components or groups of components
 * **Extensibility:** Extend `ut-core's` functionality by developing custom modules or plugins.
 * **Variants:** Supports both C and C++ (as a direct swap for GTEST)
 * **Black Box Testing:** Primary designed as a black box testing framework [Black-Box vs White-Box](https://github.com/rdkcentral/ut-core/wiki/FAQ:-Black%E2%80%90Box-Testing-and-Code-Coverage-Metrics)
+* **Automatic Framework Generation**: Engineers can Leverage the [autogenerate.sh](https://github.com/rdkcentral/ut-core/wiki/autogenerate.sh:-Running-the-Framework-Generation-Script) script to streamline framework generation, enabling rapid test setup and reducing manual configuration efforts.
 
 ## Documentation
 
