@@ -32,30 +32,69 @@ This comparison focuses **exclusively** on the best methods for developers to bu
 * **Customization:**  Highly customizable.
 * **Learning Curve:**  Can range from moderate to steep.
 
+## Bazel
+
+* **Relevance for module development:** Excellent for building complex projects with many dependencies. Strong support for hermetic builds and remote caching.
+* **Developer Experience:** Can have a steeper learning curve, but offers powerful features and good performance.
+* **Customization:** Highly customizable through `BUILD` files.
+* **Key Considerations:** May require more effort to set up initially.
+
+## Meson
+
+* **Relevance for module development:** Good for building C/C++ modules. Simpler syntax and faster build times compared to CMake.
+* **Developer Experience:** Generally considered easier to learn and use than CMake.
+* **Customization:** Provides good customization options.
+* **Key Considerations:** Growing in popularity, but the community might not be as large as CMake's.
+
+## SCons
+
+* **Relevance for module development:** Can be used to build C/C++ modules. Offers more flexibility than Make and integrates well with Python.
+* **Developer Experience:** Python knowledge can be helpful.
+* **Customization:** Highly customizable due to its Python foundation.
+* **Key Considerations:** Not as widely used as CMake or Make.
+
+## PlatformIO
+
+* **Relevance for module development:** Provides a simplified way to build modules for various embedded platforms. Can handle cross-compilation and dependencies.
+* **Developer Experience:** User-friendly with good IDE support.
+* **Customization:** Offers a good level of customization for embedded projects.
+* **Key Considerations:** More focused on microcontroller-based platforms.
+
+## Custom Shell Scripts
+
+* **Relevance for module development:** Provides maximum flexibility and control. You can use any tools and commands you need.
+* **Developer Experience:** Requires good shell scripting knowledge.
+* **Customization:** Completely customizable.
+* **Key Considerations:** Best for simple modules or when you need very specific control.
+
 
 ## Summary Table
 
-| Feature | Buildroot | Yocto Project | Bob the Builder | CMake/Make/Scripts |
-|---|---|---|---|---|
-| Focus | Root filesystem (adaptable for modules) | Component building (configure, don't build) | Streamlined builds | Code building and custom integration |
-| Configuration | `make menuconfig` | Layers/recipes (for configuration) | YAML | `CMakeLists.txt`, Makefiles, scripts |
-| Build System | Makefile-based | Use to configure existing scripts | Docker | CMake/Make + custom |
-| Customization for Modules | Limited | High (for configuration) | Balanced | High |
-| Independent Module Builds | Requires effort | **Key focus: configure, not build** | Well-suited | **Ideal** |
-| Community | Active | Large/active | Growing | Massive (for CMake/Make) |
-| Learning Curve for Modules | Moderate | Steep | Moderate | Moderate/Steep |
-| Developer Experience | Pre-configured but less flexible | Complex for integration | Modern and reproducible | Familiar but manual |
-| Key Strengths for Modules | Pre-configured environment | Dependency management, configuration | Reproducible builds, easy integration | Flexibility, direct control, portability |
-| Key Weaknesses for Modules | Not designed for single modules | Overkill, integration challenges | Relatively new | Can become complex, requires manual setup |
-
+| Feature | Buildroot | Yocto | Bob | CMake/Make | Bazel | Meson | SCons | PlatformIO | Custom Scripts |
+|---|---|---|---|---|---|---|---|---|---|
+| Focus | Root filesystem | Component building | Streamlined builds | Code building | Complex builds | C/C++ modules | Flexible builds | Embedded ecosystem | Maximum control |
+| Author/Origin | Peter Korsgaard | Yocto Project |  Sony | Kitware (CMake) | Google | Jussi Pakkanen |  Steven Knight | PlatformIO | N/A | 
+| Configuration | `menuconfig` | Layers/recipes | YAML | `CMakeLists.txt`, Makefiles | `BUILD` files | Meson files | Python scripts | PlatformIO config | Shell scripts |
+| Build System | Makefile-based | BitBake | Docker | CMake/Make + custom | Bazel | Meson | SCons | PlatformIO | Custom |
+| Customization | Limited | High | Balanced | High | High | Good | High | Good | Complete |
+| Independent Builds | Requires effort | Configure, not build | Well-suited | Ideal | Excellent | Good | Good | Good | Ideal |
+| Community | Active | Large | Growing | Massive | Growing | Growing | Moderate | Growing | N/A |
+| Learning Curve | Moderate | Steep | Moderate | Moderate/Steep | Steep | Moderate | Moderate | Moderate | Moderate/Steep |
+| Dev Experience | Less flexible | Complex | Modern | Familiar but manual | Powerful but steep | User-friendly | Python-based | User-friendly | Requires scripting |
+| Strengths | Pre-configured | Dependency management | Reproducible builds | Flexibility | Hermetic builds | Speed, simplicity | Flexibility | Simplified workflow | Maximum control |
+| Weaknesses | Not for modules | Overkill, integration | Relatively new | Can be complex | Initial setup | Community size | Less widely used | Microcontroller focus | Can be complex |
 
 ## Which one to choose (for developing code modules)?
 
-* **Want a quick and easy way to cross-compile your module:** Buildroot (with adaptation for independent builds)
-* **Need to manage complex dependencies and configure existing build scripts:** Yocto Project (focus on configuration, not building within Yocto)
-* **Prefer a modern, reproducible build environment with good developer experience:** Bob the Builder
-* **Require maximum flexibility, control, and portability, and are comfortable with scripting:** CMake/Make/Scripts
+* **Quick cross-compilation with standard libraries:** Buildroot (with adaptation)
+* **Manage complex dependencies, configure build scripts:** Yocto (configure, not build)
+* **Modern, reproducible environment, good developer experience:** Bob the Builder
+* **Flexibility, control, portability, comfortable with scripting:** CMake/Make/Scripts
+* **Complex projects, hermetic builds, remote caching:** Bazel
+* **User-friendly build system for C/C++ modules:** Meson
+* **Flexibility and Python integration:** SCons
+* **Simplified workflow for embedded platforms:** PlatformIO
+* **Maximum control and customization:** Custom Shell Scripts
 
 
-**Choosing the right tool depends on the complexity of your module, your familiarity with the build systems, and the level of customization you need for your development workflow. Always prioritize independent module builds to ensure portability and avoid unnecessary dependencies on the build framework.**
-
+**Choosing the right tool depends on your module's complexity, your team's expertise, and your desired level of customization. Prioritize independent module builds to ensure portability and avoid unnecessary dependencies on the build framework.**
