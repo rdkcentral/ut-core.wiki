@@ -1,7 +1,3 @@
-# FAQ: UT Core Framework Overview
-
-## Standards and Requirements
-
 ### Excerpt from [3.2. Standards: Requirements for Building Testing Suites](https://github.com/rdkcentral/ut-core/wiki/3.2.-Standards:-Requirements-for-building-testing-suites)
 
 - **L1/L2 testing suites** will use the `ut-core` testing framework.
