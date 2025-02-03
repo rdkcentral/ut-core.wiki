@@ -108,14 +108,14 @@ graph LR
 ```mermaid
 graph LR
     subgraph "DUT (Target)"
-        test_binary <--> halif
-        console <--> test_binary(Test Binary)
+        console <--> test_binary(Test Code)
         platform_profile --> test_binary
-        test_binary <--> ut_core
-        ut_core <--> ut_control
-        ut_control <--> halif(HAL-Interface)
-        halif --> halcode[HAL-Wrapper]
+		test_binary --> state_machine
+		state_machine --> code(Code Under Test)
+        test_binary --> ut_core
+        ut_core --> ut_control
         webSocket --> ut_control
+		ut_control --> state_machine
     end
 ```
 
