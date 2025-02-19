@@ -1,7 +1,7 @@
 
 # Overview
 
-UT Core provides flexibility for users to set test suites according to predefined groups. These groups are defined in ut.h and are structured as follows:
+Test suite grouping in UT Core enables efficient and targeted testing. It allows developers to organise tests by level enabling them to run only relevant tests, saving time and resources. This improves organisation, supports phased testing, simplifies regression testing, and facilitates test automation, ultimately leading to higher quality software and faster development.
 
 ```
 typedef enum
