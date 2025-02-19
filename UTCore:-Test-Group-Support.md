@@ -3,7 +3,7 @@
 
 Test suite grouping in UT Core enables efficient and targeted testing. It allows developers to organise tests by level enabling them to run only relevant tests, saving time and resources. This improves organisation, supports phased testing, simplifies regression testing, and facilitates test automation, ultimately leading to higher quality software and faster development.
 
-```
+```c
 typedef enum
 {
     UT_TESTS_L1 = 1,     /*!< Level 1 basic tests are expected to be in this group */
@@ -37,7 +37,7 @@ Registering a Test Suite in C
 
 The following example demonstrates how to register a test suite with a group in the C variant:
 
-```
+```c
 #include <string.h>
 #include <stdlib.h>
 #include <ut.h>
@@ -90,7 +90,7 @@ Registering a Test Suite in C++
 
 The following example demonstrates how to register a test suite with a group in the C++ variant:
 
-```
+```c++
 #include <ut.h>
 
 class TestL1Example : public UTCore
