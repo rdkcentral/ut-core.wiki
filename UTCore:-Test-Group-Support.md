@@ -141,3 +141,5 @@ This will disable:
 ```
 
 All other test suites will continue to run when the executable is launched.
+
+Note : by default all tests are enabled 
