@@ -23,6 +23,10 @@ With this feature, users can register a suite under a specific group and enable/
 ```
 -d to disable a group
 -e to enable a group
+
+For example, to disable a test group:
+
+<binary> -d 1
 ```
 
 Since UT Core supports both C and C++ (CPP) variants, the registration process differs slightly for each. The details for both are provided below.
