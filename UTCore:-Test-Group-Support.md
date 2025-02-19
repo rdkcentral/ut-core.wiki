@@ -20,7 +20,8 @@ typedef enum
 ```
 
 With this feature, users can register a suite under a specific group and enable/disable groups at runtime using command-line switches:
-```
+
+```bash
 -d to disable a group
 -e to enable a group
 
@@ -130,7 +131,8 @@ UT_ADD_TEST(TestL1Example, TestL1NotEqual)
 After compilation, users can enable or disable test groups using command-line arguments.
 
 For example, to disable a test group:
-```
+
+```bash
 <binary> -d 1
 
 This will disable:
