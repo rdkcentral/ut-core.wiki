@@ -32,9 +32,9 @@ sudo docker images
 
 ### Steps to access Files from Docker to Your PC and vice versa
 
-`mkdir -p /host/data`
-`cp install.sh to /host/data/.`
-`chmod +x /host/data/install.sh`
+mkdir -p /host/data
+cp install.sh to /host/data/.
+chmod +x /host/data/install.sh
 
 ### Run Docker
 
