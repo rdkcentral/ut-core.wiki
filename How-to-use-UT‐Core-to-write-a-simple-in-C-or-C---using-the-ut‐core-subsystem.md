@@ -26,8 +26,8 @@ project-root/
    ├─ Makefile               # Minimal Makefile that calls ut-core Makefile
    ├─ run_tests.sh           # (Optional) Runs the built test binary
    ├─ src/                   # Test sources
-   │  ├─ test_example.c
-   │  └─ test_example.cpp
+   │  ├─ test_example.c      # C Code
+   │  └─ test_example.cpp    # or C++ Code
    └─ include/               # Test-only headers (optional)
 ```
 
@@ -57,9 +57,7 @@ This script ensures `ut-core` exists under `test/ut-core`, checks out a specific
 
 ```bash
 ./build.sh                 # Linux, C tests by default
-./build.sh VARIANT=CPP     # Linux, C++ tests
-./build.sh TARGET=arm VARIANT=CPP CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++
-./build.sh UT_CORE_REF=4.x # Build using a pinned ut-core tag/branch
+./build.sh TARGET=arm CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++
 ```
 
 ### Script Content
@@ -135,7 +133,7 @@ TARGET_EXEC ?= mytest
 # Use this pattern to add libraries you want to test against.
 # For example, link your core libraries with runtime path set to build/lib.
 # Modify or extend as needed.
-YLDFLAGS := -Wl,-rpath,$(LIB_DIR) -L$(LIB_DIR) -lxfw -lxfw_platform
+YLDFLAGS := -Wl,-rpath,$(LIB_DIR) -L$(LIB_DIR) -lmylibdependancy
 
 VARIANT ?= C
 
@@ -174,20 +172,33 @@ clean:
 
 ## 5) (Optional) `run_tests.sh`
 
-This helper script executes the `build.sh` script, then runs the generated test binary.
+This script runs your built test binary on macOS or Linux. It sets the appropriate runtime library load path so that shared libraries in your build/lib directory can be found at runtime.
 
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
 
-VARIANT=${VARIANT:-CPP}
+SCRIPT_DIR="$(cd -- "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd -P)"
+ROOT_DIR="$(cd -- "${SCRIPT_DIR}/.." >/dev/null 2>&1 && pwd -P)"
 
-"$(dirname "$0")"/build.sh VARIANT="$VARIANT" "$@"
+BIN="${ROOT_DIR}/build/bin/mytest"
+LIBDIR="${ROOT_DIR}/build/lib"
 
-BIN_DIR="$(realpath "$(dirname "$0")/../build/bin")"
-TARGET_EXEC=${TARGET_EXEC:-mytest}
+if [[ ! -x "${BIN}" ]]; then
+  echo "Error: test binary not found: ${BIN}"
+  echo "Hint: run './build.sh' in the test directory first."
+  exit 1
+fi
 
-"$BIN_DIR/$TARGET_EXEC"
+OS="$(uname -s || echo unknown)"
+case "${OS}" in
+  Darwin) export DYLD_LIBRARY_PATH="${LIBDIR}:${DYLD_LIBRARY_PATH:-}" ;;
+  Linux)  export LD_LIBRARY_PATH="${LIBDIR}:${LD_LIBRARY_PATH:-}" ;;
+  *)      export LD_LIBRARY_PATH="${LIBDIR}:${LD_LIBRARY_PATH:-}" ;;
+esac
+
+echo "[run_tests.sh] Running ${BIN} with library path set for ${OS}"
+exec "${BIN}" "$@"
 ```
 
 ---
@@ -200,37 +211,109 @@ Uses the built-in `ut.h` from `ut-core`.
 
 ```c
 #include <ut.h>
-#include "your_header.h"
+#include <ut_kvp_profile.h>
 
-TEST(power_on)
+static UT_test_suite_t *gpAssertSuite1 = NULL;
+
+int group_test_init_function(void)
 {
-    int rc = power_on();
-    ASSERT_EQ(rc, 0);
+/* I'm called before the group is ran to init rest requirements */
+}
+
+int group_test_cleanup_function(void)
+{
+/* I'm called post test to clean up the requirements */
+}
+
+void test_ut_kvp_get_instance( void )
+{
+    ut_kvp_instance_t *pInstance;
+
+    UT_LOG_STEP( "test_ut_kvp_get_instance - start" );
+
+    pInstance = ut_kvp_profile_getInstance();
+    UT_ASSERT( pInstance != NULL );
+
+    UT_LOG_STEP( "test_ut_kvp_get_instance - end" );
+}
+
+void test_ut_kvp_profile_open( void )
+{
+    ut_kvp_status_t status;
+
+    UT_LOG_STEP( "test_ut_kvp_profile_open - start" );
+
+    status = ut_kvp_profile_open( KVP_VALID_TEST_ASSERT_YAML_FILE );
+    UT_ASSERT( status == UT_KVP_STATUS_SUCCESS );
+
+    UT_LOG_STEP( "test_ut_kvp_profile_open - end" );
+
+}
+
+void register_kvp_profile_testing_functions(void)
+{
+    gpAssertSuite1 = UT_add_suite_withGroupID("assert open / close", &group_test_init_function, &group_test_cleanup_function, UT_TESTS_L1);
+    assert(gpAssertSuite1 != NULL);
+    UT_add_test(gpAssertSuite1, "profile open()", test_ut_kvp_profile_open);
+    UT_add_test(gpAssertSuite1, "profile getInstance()", test_ut_kvp_get_instance);
+/* Add other suites / tests here */
+}
+
+int main(int argc, char** argv)
+{
+    /* Register tests as required, then call the UT-main to support switches and triggering */
+    UT_init(argc, argv);
+    register_kvp_profile_testing_functions();
+    UT_run_tests();
 }
 ```
 
 ### Example C++ Test (GTest-style)
 
-Uses Google Test syntax, which is supported by `ut-core` in C++ mode.
+Uses C++ Test syntax, similar to gtest, but also adds menu subsystems.
 
 ```cpp
-#include <gtest/gtest.h>
+#include <ut.h>
 
-// Include your project header(s) as needed
-#include "Device.hpp"
-
-// Simple example mirroring ut-core's CPP/GTest style
-TEST(DeviceSuite, Initializes)
+class UTGTestL1 : public UTCore
 {
-    Device d;
-    EXPECT_TRUE(d.init());
+public:
+    UTGTestL1() : UTCore() {}
+
+    ~UTGTestL1() override = default;
+
+    void SetUp() override
+    {
+        // Code to set up resources before each test
+    }
+
+    void TearDown() override
+    {
+        // Code to clean up resources after each test
+    }
+};
+
+// Automatically register test suite before test execution
+UT_ADD_TEST_TO_GROUP(UTGTestL1, UT_TESTS_L1)
+
+UT_ADD_TEST(UTGTestL1, TestGtestL1Equal)
+{
+    UT_ASSERT_EQUAL(1, 1); // Basic test case
 }
 
-// Another small sample to show EXPECT/ASSERT usage
-TEST(MathSuite, Adds)
+UT_ADD_TEST(UTGTestL1, TestGtestL1NotEqual)
 {
-    int a = 2, b = 3;
-    EXPECT_EQ(a + b, 5);
+    UT_ASSERT_NOT_EQUAL(1, 2);
+}
+
+UT_ADD_TEST(UTGTestL1, TestGtestL1GreaterThan)
+{
+    UT_ASSERT_GREATER(2, 1);
+}
+
+UT_ADD_TEST(UTGTestL1, SameNameTest)
+{
+    UT_PASS("This test has the same name as another test in a different suite");
 }
 ```
 
@@ -242,8 +325,11 @@ To begin, navigate to your `test` directory and run the scripts:
 
 ```bash
 cd test
-./build.sh                 # C tests by default
-./build.sh VARIANT=CPP     # C++ tests
-./build.sh UT_CORE_REF=0123abcd  # Use a specific ut-core commit
-./run_tests.sh             # Run test binary
+./build.sh                  # Build tests by default in x86
+./build.sh clean            # Clean the binaries & objects generated.
+./build.sh TARGET=arm       # Build tests using the external compiler defined by CC= & CX=
+./build.sh TARGET=arm clean # Clean the binary & objects generated
+./run_tests.sh              # Run test binary
 ```
+
+
