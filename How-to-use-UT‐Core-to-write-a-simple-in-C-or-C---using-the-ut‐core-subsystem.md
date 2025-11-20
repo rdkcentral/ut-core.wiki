@@ -1,5 +1,3 @@
-# Using ut-core for C/C++ Unit Tests
-
 This guide provides a clean, reproducible way to add unit tests to a C or C++ project using `ut-core`, without exposing or copying the `ut-core` Makefile.
 
 **You'll get:**
