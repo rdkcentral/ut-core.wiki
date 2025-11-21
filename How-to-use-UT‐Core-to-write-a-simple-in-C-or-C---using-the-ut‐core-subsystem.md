@@ -57,7 +57,10 @@ This script ensures `ut-core` exists under `test/ut-core`, checks out a specific
 
 ```bash
 ./build.sh                 # Linux, C tests by default
-./build.sh TARGET=arm CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++
+CC=arm-linux-gnueabihf-gcc 
+./build.sh TARGET=arm VARIANT=C # ARM, C tests
+CXX=arm-linux-gnueabihf-g++
+./build.sh TARGET=arm VARIANT=CPP # ARM, C++ tests
 ```
 
 ### Script Content
