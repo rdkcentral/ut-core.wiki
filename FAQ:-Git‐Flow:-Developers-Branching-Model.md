@@ -95,7 +95,7 @@ Only after `CODEOWNERS` approval can the pull request proceed to the merge stage
 Once the code has been tested and approved by reviewers, the engineer is free to merge the branch using Git Flow:
 
 ```bash
-git flow feature finish gh123_add-logging-enhancements
+git flow feature finish 123_add-logging-enhancements
 ```
 
 ## 11. **Code Ownership and Releases**
