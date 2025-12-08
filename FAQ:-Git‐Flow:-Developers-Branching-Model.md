@@ -21,16 +21,10 @@ git flow init -d
 Create a new feature branch from the 'develop' branch for both new features and bug fixes, adhering to the naming convention: 
 
 ```bash
-feature/gh<issue-number>_<brief-description>
-```
-
-or
-
-```bash
 feature/<issue-number>_<brief-description>
 ```
 
-The <brief-description> should briefly summarize the branch's purpose.
+The <brief-description> should briefly summarise the branch's purpose.
 
 **Example of creating a feature branch:**
 
