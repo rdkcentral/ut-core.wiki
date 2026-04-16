@@ -143,6 +143,7 @@ For more information, refer to [Test Levels](https://github.com/rdkcentral/ut-co
 
 ## 7. VTS Test Setup  
 ### Sample Setup
+
 ```mermaid
 graph TD
     subgraph Host
@@ -192,6 +193,68 @@ graph TD
 ## 7. Setup & Build Procedures
 Refer [Build & Setup](https://github.com/rdkcentral/rdk-halif-aidl-unified-vts/blob/main/README.md)
 
+---
+
+## 8. Getting Started with VTS - Engineer Workflow
+This section outlines the recommended sequence for engineers to begin using VTS to validate a module or platform.
+
+### Step 1: Understand the Scope
+
+- Identify the HAL module/s to be validated (e.g., HDMI CEC, Audio Decoder, etc.)
+- Review supported APIs and expected behaviors. Make sure the supported modules are validated before using them.
+- Identify dependencies (other modules, external devices) based on the Test procedure documents as defined in [text](https://github.com/rdkcentral/rdk-halif-aidl-unified-vts/blob/main/README.md#running-l1-l2-l3-and-l4-automation-test-cases)
+
+### Step 2: Set Up the Environment
+
+- Build VTS binaries
+- Ensure DUT (Device Under Test) is accessible
+- Verify connectivity (SSH / ADB / network access)
+
+Optional:
+- Set up rack infrastructure (HDMI analyzer, CEC adapter, etc.)
+- Configure RAFT if an external stimulus is required
+
+### Step 3: Setting up the Configurations
+- Update the Device and Rack Configs correctly based on the environment
+- Update the Module hfp profiles based on the platform capabilities
+- Make sure that all the required software packages are installed
+
+### Step 4: Understand what needs to be tested
+- Running Manually - Refer [Manual Test runs](https://github.com/rdkcentral/rdk-halif-aidl-unified-vts/blob/develop/README.md#run-tests-manually)
+- Driving from Host - Refer [Auto Test runs](https://github.com/rdkcentral/rdk-halif-aidl-unified-vts/blob/develop/README.md#running-l1-l2-l3-and-l4-automation-test-cases)
+- Single tests or Multiple tests that need to be run in an automatic environment are defined in the above test procedures.
+
+### Step 5: Test Results and Reports
+- Manual Test reports can be viewed once the test is executed.
+- Automatic Test reports and logs are generated under the folder "logs/<date&Time folder>/rack#/slot#/TestModuleName/". 
+
+---
+
+## 8. Bug Reporting and Contributions:
+***Will be updated soon***
+
+---
+
+## 9. Best Practices
+- Suggested to start with L1 during development
+- Gradually enable higher test levels
+- Automate execution in CI/CD pipelines
+- Maintain clear and consistent YAML definitions
+- Use detailed logging for debugging
+
+---
+
+## 10. Conclusion
+**VTS is a strategic enabler for:**
+- Early issue detection
+- Vendor standardization
+- Faster integration cycles
+- Scalable validation
+
+## 11. Future Roadmap
+- AI-Assisted test generation and log assistance
+- Expand more tests that provide smoother integrations and certifications
+- Enhance reporting and log analysis.
 
 &nbsp;
 
