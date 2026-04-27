@@ -148,7 +148,10 @@ apt-get install -y \
     libssl-dev \
     cmake \
     make \
-    wget
+    wget \
+    flex \
+    bison \
+    pkg-config
 
 # Verify installation of packages
 echo "Verifying installed packages..."
@@ -162,6 +165,9 @@ tar --version
 cmake --version
 make --version
 wget --version
+flex --version
+bison --version
+pkg-config --version
 
 echo "All packages installed successfully!"
 ```
