@@ -171,3 +171,13 @@ pkg-config --version
 
 echo "All packages installed successfully!"
 ```
+
+### Provide executable permissions to the script
+```
+chmod +x install.sh
+```
+
+### Run the script with root permissions, so that the packages are installed
+```
+sudo ./install.sh
+```
