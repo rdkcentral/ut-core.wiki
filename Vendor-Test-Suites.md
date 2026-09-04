@@ -99,7 +99,7 @@ VTS supports validation across the complete vendor development lifecycle:
 - HDMI hotplug with analyzer  
 - CEC communication via adapter
 - Audio Video Validation with Test-specific streams
-### L4 – System Testing  
+### L4 – Layer/System Testing  
 #### Comprehensive validation including:  
 - Multi-layer interaction  
 - Performance testing (CPU, memory, boot time)  
