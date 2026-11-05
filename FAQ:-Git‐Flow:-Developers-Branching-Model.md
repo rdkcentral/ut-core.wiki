@@ -49,7 +49,7 @@ Ensure your commits are clear and adhere to the 50/72 rule:
 **Example of a Commit Message:**
 
 ```
-Fix #123: Update error handling in authentication module
+Fix #123: Update auth module error handling
 
 This commit enhances error detection and adds comprehensive logging to address frequent issues reported by users.
 ```
