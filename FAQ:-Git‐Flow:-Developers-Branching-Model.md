@@ -21,15 +21,15 @@ git flow init -d
 Create a new feature branch from the 'develop' branch for both new features and bug fixes, adhering to the naming convention: 
 
 ```bash
-feature/<issue-number>_<brief-description>
+feature/<issue>-<synopsis>
 ```
 
-The <brief-description> should briefly summarise the branch's purpose.
+`<issue>` is the GitHub issue number and `<synopsis>` is a short, lowercase, hyphenated summary of the branch's purpose.
 
 **Example of creating a feature branch:**
 
 ```bash
-git flow feature start 123_add-logging-enhancements
+git flow feature start 123-add-logging-enhancements
 ```
 
 **GUI from github.com/rdkcentral:** It's possible to create the branch from the GUI also.
@@ -61,7 +61,7 @@ For more detailed information on the 50/72 Rule: follow this [link](https://gith
 Push your changes to the repository:
 
 ```bash
-git push origin feature/123_add-logging-enhancements
+git push -u origin feature/123-add-logging-enhancements
 ```
 
 ## 7. **Open a Pull Request**
